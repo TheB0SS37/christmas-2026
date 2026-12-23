@@ -151,21 +151,116 @@ const SAYS = {
   sunshine: ["Привет!", "♪ ♫", "Fweet!", "Pretty bird!"],
   figaro: ["Hmph.", "No.", "Still no."]
 };
+const react = new Map();
 for (const pet of document.querySelectorAll(".pet[data-pet]")) {
   const name = pet.dataset.pet, img = pet.querySelector("img"), say = pet.querySelector(".say");
   const usual = img.getAttribute("src");
   let taps = 0, rest;
-  pet.addEventListener("click", () => {
+  // Say something and strike a pose from the drawing for a while.
+  react.set(pet, (words, pose = "happy", time = 1800) => {
     clearTimeout(rest);
-    say.textContent = SAYS[name][taps++ % SAYS[name].length];
+    say.textContent = words;
     pet.classList.add("happy");
     // The "?happy" keeps this copy's animation separate from the other drawings of the same pet.
-    img.src = `${usual}?happy#happy`;
+    const posed = `${usual}?${pose}#${pose}`;
+    if (img.getAttribute("src") !== posed) img.src = posed;
     rest = setTimeout(() => {
       pet.classList.remove("happy");
       say.textContent = "";
       img.src = usual;
-    }, 1800);
+    }, time);
+  });
+  pet.addEventListener("click", () => react.get(pet)(SAYS[name][taps++ % SAYS[name].length]));
+}
+
+// Daisy's biscuit is fed to her by dragging it to her mouth. A click, tap or key press tosses it to her.
+{
+  const biscuit = $("biscuit"), card = biscuit.closest("figure"), daisy = card.querySelector(".pet");
+  const tell = react.get(daisy);
+  // The middle of her mouth, as a share of her drawing's width and height.
+  const MOUTH = [.5, .61];
+  let hand = null, dragged = false, eating = false, at = [0, 0];
+
+  function move(x, y) {
+    at = [x, y];
+    // The card is slightly tilted, so undo that to move straight across the screen.
+    const to = new DOMMatrix(getComputedStyle(card).transform).inverse().transformPoint({ x, y });
+    biscuit.style.translate = `${to.x}px ${to.y}px`;
+  }
+  // How far the biscuit is from her mouth right now.
+  function toMouth() {
+    const b = biscuit.getBoundingClientRect(), d = daisy.getBoundingClientRect();
+    return [d.left + d.width * MOUTH[0] - b.left - b.width / 2, d.top + d.height * MOUTH[1] - b.top - b.height / 2];
+  }
+  function crumbs() {
+    if (calm) return;
+    const about = (middle, spread) => middle + (Math.random() - .5) * 2 * spread;
+    for (let i = 0; i < 16; i++) {
+      const crumb = document.createElement("span"), size = about(4.5, 2), side = about(0, 48), up = about(-3, 5);
+      crumb.className = "crumb";
+      // Anywhere across her mouth, not all from one point.
+      crumb.style.left = `${daisy.offsetLeft + daisy.offsetWidth * about(MOUTH[0], .06)}px`;
+      crumb.style.top = `${daisy.offsetTop + daisy.offsetHeight * about(MOUTH[1], .035)}px`;
+      crumb.style.width = `${size}px`;
+      crumb.style.height = `${size * about(.8, .2)}px`;
+      card.append(crumb);
+      crumb.animate([
+        { transform: "translate(-50%, -50%)", opacity: 1, easing: "ease-out" },
+        { transform: `translate(-50%, -50%) translate(${side * .5}px, ${up}px)`, opacity: 1, offset: about(.32, .08), easing: "ease-in" },
+        { transform: `translate(-50%, -50%) translate(${side}px, ${about(42, 16)}px) rotate(${about(0, 200)}deg)`, opacity: 0 }
+      ], { duration: about(620, 170), delay: Math.random() * 1250 }).onfinish = () => crumb.remove();
+    }
+  }
+  function feed(wait) {
+    eating = true;
+    const [x, y] = toMouth();
+    move(at[0] + x, at[1] + y);
+    setTimeout(() => {
+      biscuit.classList.add("eaten");
+      tell("Nom nom nom!", "eat", 1900);
+      crumbs();
+    }, wait);
+    setTimeout(() => tell("More?"), wait + 1900);
+    // A fresh one appears on the card.
+    setTimeout(() => {
+      move(0, 0);
+      setTimeout(() => {
+        biscuit.classList.remove("eaten");
+        eating = false;
+      }, 450);
+    }, wait + 1900);
+  }
+
+  biscuit.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || eating || hand) return;
+    hand = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    dragged = false;
+    biscuit.setPointerCapture(e.pointerId);
+  });
+  biscuit.addEventListener("pointermove", e => {
+    if (hand?.id !== e.pointerId) return;
+    const x = e.clientX - hand.x, y = e.clientY - hand.y;
+    if (!dragged && Math.hypot(x, y) < 5) return;
+    if (!dragged) tell("Treat?", "happy", 60000);
+    dragged = true;
+    biscuit.classList.add("held");
+    move(x, y);
+  });
+  const letGo = e => {
+    if (hand?.id !== e.pointerId) return;
+    hand = null;
+    biscuit.classList.remove("held");
+    if (!dragged) return;
+    if (e.type === "pointerup" && Math.hypot(...toMouth()) < daisy.offsetWidth * .36) return feed(120);
+    move(0, 0);
+    tell("Aww.", "still", 1200);
+  };
+  biscuit.addEventListener("pointerup", letGo);
+  biscuit.addEventListener("pointercancel", letGo);
+  biscuit.addEventListener("click", e => {
+    // Letting go after a drag also counts as a click, so skip that one. Keyboard presses have detail 0.
+    if (eating || (dragged && e.detail)) return;
+    feed(420);
   });
 }
 

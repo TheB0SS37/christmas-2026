@@ -221,6 +221,17 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .photos .sunshine .say { right: 100%; top: .6rem; }
 .photos .pet { pointer-events: auto; }
 .photos .pet img { aspect-ratio: auto; }
+/* Daisy's biscuit: drag it to her mouth. */
+.photos figure:has(.held) { z-index: 2; }
+#biscuit { position: absolute; z-index: 2; right: .7rem; bottom: 2.9rem; width: 4.1rem; padding: .3rem; border: 0; background: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: translate .4s cubic-bezier(.3, .8, .3, 1), scale .25s, opacity .2s; }
+#biscuit img { width: 100%; aspect-ratio: auto; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+#biscuit.held { cursor: grabbing; scale: 1.12; transition: scale .2s; }
+#biscuit.eaten { scale: 0; opacity: 0; }
+.crumb { position: absolute; z-index: 2; border-radius: 45%; opacity: 0; background: #c98d4a; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #biscuit:not(.held) img { animation: nudge 5s ease-in-out infinite; }
+}
+@keyframes nudge { 0%, 86%, 100% { transform: none; } 89%, 95% { transform: rotate(-9deg); } 92%, 98% { transform: rotate(7deg); } }
 .photos figcaption { margin-top: .8rem; line-height: 1.4; }
 .photos b { display: block; font-weight: 400; font-style: italic; font-size: 1.4rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
