@@ -66,7 +66,7 @@ $("box").addEventListener("click", () => {
     $("box").setAttribute("aria-expanded", "true");
     $("boxText").textContent = "Read your note";
     goTo("note");
-  }, calm ? 0 : 2800);
+  }, calm ? 0 : 3100);
 });
 
 // Untying the ribbon startles Sunshine: he flutters up and out in a loose oval, then settles on the card.
@@ -91,7 +91,7 @@ if (!calm) new Image().src = wings;
 function flyBird() {
   const bird = $("bird"), img = bird.querySelector("img"), usual = img.getAttribute("src");
   if (calm) return void (bird.disabled = false);
-  const wait = 250;
+  const wait = 550;
   const flight = bird.animate(flightFrames(), { duration: 1600, delay: wait, fill: "backwards" });
   setTimeout(() => { img.src = wings; }, wait);
   // He can be tapped once he has landed.
