@@ -95,6 +95,11 @@ $("send").addEventListener("click", async () => {
   }
 });
 $("stopNext").addEventListener("click", Route.next);
+$("stopBack").addEventListener("click", () => {
+  Route.back();
+  // The button hides at the start, so hand keyboard focus on.
+  if ($("stopBack").hidden) $("stopNext").focus({ preventScroll: true });
+});
 $("stopSwap").addEventListener("click", () => { Route.swap(); drawPass(); });
 $("stopSkip").addEventListener("click", () => { Route.skip(); drawPass(); $("stopNext").focus({ preventScroll: true }); });
 Route.onTurn(drawPass);

@@ -307,9 +307,10 @@ const Route = (() => {
     const before = stops[i - 1], minutes = before && Math.round((current.w - before.w) / 75);
     $("stopWalk").textContent = !before ? "" : minutes < 2 ? `Just steps from ${before.place.name}.`
       : `About ${minutes} minutes' walk from ${before.place.name}.`;
+    $("stopBack").hidden = isStart;
     $("stopSwap").hidden = isStart;
     $("stopSkip").hidden = isStart || slots(current.title).length < 2;
-    $("stopNext").textContent = i === stops.length - 1 ? "Back to the start" : "Next stop";
+    $("stopNext").textContent = i === stops.length - 1 ? "Start over" : "Next stop";
     $("stopLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(map || `${name}, ${address}, Boston, MA`);
   }
 
@@ -350,11 +351,19 @@ const Route = (() => {
     // Later stops of the same kind move down one place in the list.
     current = after.title === title && after.slot > slot ? { key: title + (after.slot - 1) } : after;
   }
-  function next() {
-    const i = (stops.indexOf(current) + 1) % stops.length;
-    show(stops[i].key);
-    $("pins").children[i].scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  // On phones the info card floats over the map, so scroll until the pin is clear of it.
+  function reveal(pin) {
+    const p = pin.getBoundingClientRect(), card = document.querySelector(".stop").getBoundingClientRect();
+    const floor = matchMedia("(max-width: 42rem)").matches ? Math.min(innerHeight, card.top) : innerHeight;
+    const by = p.bottom + 12 > floor ? p.bottom + 12 - floor : p.top < 12 ? p.top - 12 : 0;
+    if (by) scrollBy({ top: by, behavior: calm ? "auto" : "smooth" });
   }
+  function go(steps) {
+    const i = (stops.indexOf(current) + steps + stops.length) % stops.length;
+    show(stops[i].key);
+    reveal($("pins").children[i]);
+  }
+  const next = () => go(1), back = () => go(-1);
   const first = () => show(stops[0]?.key);
-  return { draw, swap, skip, next, first, placesFor, onTurn: fn => tall.addEventListener("change", fn) };
+  return { draw, swap, skip, next, back, first, placesFor, onTurn: fn => tall.addEventListener("change", fn) };
 })();

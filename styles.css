@@ -100,7 +100,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .trip { margin-top: clamp(3.5rem, 8vw, 5rem); }
 .trip h3 { font-weight: 400; font-size: 1.9rem; line-height: 1.2; margin-bottom: 1.4rem; }
 .tripBody { position: relative; }
-.map { position: relative; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.map { position: relative; isolation: isolate; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; overflow: clip; }
 #streets { display: block; width: 100%; height: auto; font-family: var(--serif); fill: var(--ink); }
 .walk, .walked, .wayHome { fill: none; stroke: var(--ribbon); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .walk { stroke-dasharray: 5 7; }
@@ -139,13 +139,15 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   .stop { position: sticky; left: auto; top: 1rem; width: auto; }
   #walker { width: 3.6rem; }
   .pin { width: 1.9rem; height: 1.9rem; margin: -.95rem 0 0 -.95rem; font-size: 1rem; }
+  #stopTools .btn { padding-inline: .65rem; }
+  #stopTools { column-gap: .7rem; }
 }
 @media (max-width: 42rem) {
   .pass { grid-template-columns: 1fr; }
   #hyrax { margin-top: 1.5rem; }
   .tripBody { display: block; }
   .stop { top: auto; bottom: .8rem; margin: .8rem .6rem 0; }
-  .pin { scroll-margin: 5rem 0 20rem; }
+
   #choose { padding-bottom: 10rem; }
   #doxie { width: 16rem; right: -1rem; bottom: -10rem; }
   .stub { border-left: 0; border-top: 2px dashed var(--paper); border-radius: 0 0 4px 4px; }
