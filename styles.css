@@ -131,14 +131,22 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 #figaro .layers { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
 /* Tapped, he shuts his eyes and slowly turns his head away. */
 #figaro .say { right: 88%; top: -1rem; }
-.shut { opacity: 0; }
+.shut, .wide, .tongue { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .head, .face { transform-origin: 30% 52.9%; transition: transform .7s cubic-bezier(.45, 0, .2, 1), opacity .2s .15s; }
-  .happy .head { transform: translateY(2%) rotate(-9deg); }
-  .happy .face { transform: translateY(2%) rotate(-9deg) translate(-3.75%, -1.4%) scaleX(.84); }
-  .happy .open { opacity: 0; }
-  .happy .shut { opacity: 1; }
+  [data-pose="happy"] .head { transform: translateY(2%) rotate(-9deg); }
+  [data-pose="happy"] .face { transform: translateY(2%) rotate(-9deg) translate(-3.75%, -1.4%) scaleX(.84); }
+  [data-pose="happy"] .open { opacity: 0; }
+  [data-pose="happy"] .shut { opacity: 1; }
+  /* For a squeezy treat, though, his eyes go wide, and then he licks away. */
+  [data-pose="want"] .open, [data-pose="eat"] .open { opacity: 0; }
+  [data-pose="want"] .wide, [data-pose="eat"] .shut { opacity: 1; }
+  [data-pose="want"] :is(.head, .face) { transform: translateY(1.5%) scale(1.03); transition-duration: .25s; }
+  [data-pose="eat"] :is(.head, .face) { animation: lap .3s ease-in-out infinite alternate; }
+  [data-pose="eat"] .tongue { opacity: 1; transform-origin: 30% 47%; animation: lick .3s ease-in-out infinite alternate; }
 }
+@keyframes lap { from { transform: translateY(1%); } to { transform: translateY(3.5%) rotate(-2deg); } }
+@keyframes lick { from { transform: translateY(1%) scaleY(.1); } to { transform: translateY(3.5%) rotate(-2deg) scaleY(1.15); } }
 #make { margin-top: 2.5rem; }
 
 /* Pass */
@@ -228,15 +236,29 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .treat.held { cursor: grabbing; scale: 1.12; transition: scale .2s; }
 .treat.eaten { scale: 0; opacity: 0; }
 #biscuit { right: .7rem; bottom: 2.9rem; width: 4.1rem; }
-#cucumber { right: 1rem; bottom: 2.7rem; width: 3.2rem; }
+#cucumber { right: 1rem; bottom: 2.5rem; width: 3.2rem; }
 /* Sunshine is little, so his slice shrinks to suit him and he nibbles it away in bites. */
 #cucumber.fed { scale: .5; }
 #cucumber.eaten { scale: .5; opacity: 1; }
 #cucumber.eaten img { transform-origin: 100% 40%; scale: 0; transition: scale 1.6s steps(5); }
+/* The tube lies flat on the card, tips up when it's picked up, and is squeezed empty. */
+#tube { right: .9rem; bottom: 2.1rem; width: 4rem; }
+#tube img { rotate: 72deg; transition: rotate .3s; }
+#tube:is(.held, .fed) img { rotate: 20deg; }
+@media (prefers-reduced-motion: no-preference) {
+  #tube.eaten { scale: 1; opacity: 1; }
+  #tube.eaten img { animation: squeeze 1.9s ease-in-out both; }
+}
+@keyframes squeeze {
+  12% { transform: scaleX(.78); } 24% { transform: scaleX(.92); } 38% { transform: scaleX(.64); }
+  50% { transform: scaleX(.78); } 64% { transform: scaleX(.5); } 76% { transform: scaleX(.6); }
+  90% { transform: scaleX(.38); opacity: 1; } 100% { transform: scaleX(.38); opacity: 0; }
+}
 .crumb { position: absolute; z-index: 2; border-radius: 45%; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .treat:not(.held, .fed) img { animation: nudge 5s ease-in-out infinite; }
-  #cucumber img { animation-delay: 2.5s; }
+  #cucumber:not(.fed) img { animation-delay: 1.6s; }
+  #tube:not(.fed) img { animation-delay: 3.2s; }
 }
 @keyframes nudge { 0%, 86%, 100% { transform: none; } 89%, 95% { transform: rotate(-9deg); } 92%, 98% { transform: rotate(7deg); } }
 .photos figcaption { margin-top: .8rem; line-height: 1.4; }
@@ -254,6 +276,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   #stopTools { column-gap: .7rem; }
 }
 @media (max-width: 42rem) {
+  .photos .figaro .say { font-size: 1.1rem; }
   #stamp { top: .5rem; width: 5.4rem; }
   .main h3 + p { margin-top: 1.7rem; }
   .pass { grid-template-columns: 1fr; }

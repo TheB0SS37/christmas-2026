@@ -161,11 +161,13 @@ for (const pet of document.querySelectorAll(".pet[data-pet]")) {
     clearTimeout(rest);
     say.textContent = words;
     pet.classList.add("happy");
+    pet.dataset.pose = pose;
     // The "?happy" keeps this copy's animation separate from the other drawings of the same pet.
     const posed = `${usual}?${pose}#${pose}`;
     if (img.getAttribute("src") !== posed) img.src = posed;
     rest = setTimeout(() => {
       pet.classList.remove("happy");
+      delete pet.dataset.pose;
       say.textContent = "";
       img.src = usual;
     }, time);
@@ -177,7 +179,9 @@ for (const pet of document.querySelectorAll(".pet[data-pet]")) {
 // "mouth" is where crumbs come from and "hold" is where the treat goes, as shares of the pet's width and height.
 const TREATS = {
   biscuit: { mouth: [.5, .61], hold: [.5, .61], fling: 48, crumb: "#c98d4a", ask: "Treat?", eat: "Nom nom nom!", more: "More?", missed: "Aww." },
-  cucumber: { mouth: [.17, .42], hold: [.02, .47], fling: 26, crumb: "#a9c777", ask: "Огурец?", eat: "Crunch crunch!", more: "Ещё!", missed: "Эй!" }
+  cucumber: { mouth: [.17, .42], hold: [.02, .47], fling: 26, crumb: "#a9c777", ask: "Огурец?", eat: "Crunch crunch!", more: "Ещё!", missed: "Эй!" },
+  // Figaro turns away when he says something in his "happy" pose, so he stares at the tube instead.
+  tube: { mouth: [.3, .5], hold: [.25, .84], fling: 9, crumbs: 4, crumb: "#e9b58e", ask: "...Oh?", asking: "want", eat: "Mlem mlem!", more: "Acceptable.", missed: "Rude.", sulking: "happy" }
 };
 for (const [id, treat] of Object.entries(TREATS)) {
   const food = $(id), card = food.closest("figure"), pet = card.querySelector(".pet");
@@ -198,7 +202,7 @@ for (const [id, treat] of Object.entries(TREATS)) {
   function crumbs() {
     if (calm) return;
     const about = (middle, spread) => middle + (Math.random() - .5) * 2 * spread;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < (treat.crumbs ?? 16); i++) {
       const crumb = document.createElement("span"), size = about(4.5, 2), side = about(0, treat.fling), up = about(-3, 5);
       crumb.className = "crumb";
       // Anywhere across the mouth, not all from one point.
@@ -246,7 +250,7 @@ for (const [id, treat] of Object.entries(TREATS)) {
     if (hand?.id !== e.pointerId) return;
     const x = e.clientX - hand.x, y = e.clientY - hand.y;
     if (!dragged && Math.hypot(x, y) < 5) return;
-    if (!dragged) tell(treat.ask, "happy", 60000);
+    if (!dragged) tell(treat.ask, treat.asking, 60000);
     dragged = true;
     food.classList.add("held");
     move(x, y);
@@ -258,7 +262,7 @@ for (const [id, treat] of Object.entries(TREATS)) {
     if (!dragged) return;
     if (e.type === "pointerup" && Math.hypot(...toMouth()) < 55) return feed(120);
     move(0, 0);
-    tell(treat.missed, "still", 1200);
+    tell(treat.missed, treat.sulking ?? "still", 1200);
   };
   food.addEventListener("pointerup", letGo);
   food.addEventListener("pointercancel", letGo);
