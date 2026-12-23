@@ -153,7 +153,7 @@ test.describe("map", () => {
       const seen = await page.evaluate(() => {
         const box = q => document.querySelector(q).getBoundingClientRect(), out = [];
         for (let i = 0; i < document.querySelectorAll(".pin").length; i++) {
-          $("stopNext").click();
+          document.querySelectorAll(".pin")[i].click();
           // Try other shops here too, since names and addresses vary in length.
           for (let n = 0; n < ($("stopSwap").hidden ? 1 : 9); n++) {
             if (n) $("stopSwap").click();

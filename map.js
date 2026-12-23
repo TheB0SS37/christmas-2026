@@ -3,25 +3,19 @@
 const HOW_MANY = { "Something to wear": 3 };
 const PLACES = {
   "Something to wear": [
-    { name: "Abercrombie & Fitch", address: "321 Newbury St", at: [42.3487637, -71.0859385], about: "Casual clothes and good jeans." },
     { name: "Zara", address: "212 Newbury St", at: [42.3498945, -71.0806834], about: "On-trend clothes, shoes and accessories." },
-    { name: "Crush Boutique", address: "138 Charles St", at: [42.3597588, -71.0709695], about: "Contemporary designer clothes." },
-    { name: "Madewell", address: "329 Newbury St", at: [42.3487679, -71.086402], about: "Denim, shoes and bags." },
-    { name: "Reformation", address: "353 Newbury St", at: [42.3485265, -71.0874084], about: "Dresses, mostly. Very good ones." },
-    { name: "Anthropologie", address: "82 Newbury St", at: [42.3515462, -71.07451], about: "Clothes, and pretty things for home." },
+    { name: "Brandy Melville", address: "284 Newbury St", at: [42.3489561, -71.0842369], about: "Tees, knits and basics." },
+    { name: "Abercrombie & Fitch", address: "321 Newbury St", at: [42.3487637, -71.0859385], about: "Casual clothes and good jeans." },
     { name: "Miss Mia Boutique", address: "264 Newbury St", at: [42.3492038, -71.0831344], about: "Women's clothing on Newbury." },
-    { name: "December Thieves", address: "122 Charles St", at: [42.3593224, -71.0709001], about: "Clothes, jewelry and gifts." },
-    { name: "Brandy Melville", address: "284 Newbury St", at: [42.3489561, -71.0842369], about: "Tees, knits and basics." }
+    { name: "Madewell", address: "329 Newbury St", at: [42.3487679, -71.086402], about: "Denim, shoes and bags." }
   ],
   "Something that sparkles": [
-    { name: "Small Pleasures", address: "142 Newbury St", at: [42.3508578, -71.077211], about: "Antique jewelry." },
-    { name: "Persona Fine Jewelry", address: "51 Charles St", at: [42.3575875, -71.0700038], about: "Artisan-made jewelry." },
-    { name: "Catbird", address: "156 Newbury St", at: [42.3505332, -71.0782576], about: "Small, delicate things that shine." }
+    { name: "Anthropologie", address: "82 Newbury St", at: [42.3515462, -71.07451], about: "Fun jewelry and pretty things." },
+    { name: "December Thieves", address: "122 Charles St", at: [42.3593224, -71.0709001], about: "Jewelry and little gifts." }
   ],
   "Something for home": [
     { name: "Fabled Antiques", address: "93 Charles St", at: [42.3587027, -71.0705886], about: "Old things with stories." },
-    { name: "Upstairs Downstairs Home", address: "69 Charles St", at: [42.3581083, -71.0702745], about: "Antiques to rummage through." },
-    { name: "Brodney Antiques & Jewelry", address: "176 Newbury St", at: [42.3504669, -71.079144], about: "Fine collectibles since 1939." }
+    { name: "Upstairs Downstairs Home", address: "69 Charles St", at: [42.3581083, -71.0702745], about: "Antiques to rummage through." }
   ],
   "A very good book": [
     { name: "Beacon Hill Books & Cafe", address: "71 Charles St", at: [42.3582002, -71.0702936], about: "Books, with a cafe attached." },
@@ -41,13 +35,14 @@ const PLACES = {
     { name: "Venchi", address: "123 Newbury St", at: [42.35142, -71.076542], about: "Italian chocolate and gelato." }
   ],
   "A long lunch": [
-    { name: "La Voile", address: "261 Newbury St", at: [42.3495661, -71.0832445], about: "A charming French brasserie." },
     { name: "The Paramount", address: "44 Charles St", at: [42.357255, -71.070274], about: "Casual comfort food." },
+    { name: "Tatte Bakery & Cafe", address: "70 Charles St", at: [42.35812, -71.07045], about: "Good sandwiches, better pastries." },
+    { name: "Trident Booksellers & Cafe", address: "338 Newbury St", at: [42.348244, -71.086623], about: "Breakfast all day, and books after." },
     { name: "Stephanie's on Newbury", address: "190 Newbury St", at: [42.3502336, -71.0795768], about: "Good for a long sit-down." }
   ],
-  "Cake": [
+  "Dessert": [
     { name: "Lady M", address: "304 Newbury St", at: [42.3486949, -71.0851044], about: "A whole boutique just for cake." },
-    { name: "Beacon Hill Bakery", address: "11 Charles St", at: [42.3565551, -71.0694389], about: "Right by where we start." },
+    { name: "Beacon Hill Bakery", address: "11 Charles St", at: [42.3565551, -71.0694389], about: "Right by the Public Garden." },
     { name: "Little Miss Cupcape", address: "250 Newbury St", at: [42.3493483, -71.0826097], about: "Cupcakes, downstairs." }
   ]
 };
@@ -131,7 +126,9 @@ const Route = (() => {
   };
   // Always on the walk, whichever shops she picks.
   const GARDEN = {
-    key: "garden", title: "A little wander", dot: garden[1], spot: [garden[1][0], garden[1][1] - 95],
+    key: "garden", title: "A little wander", dot: garden[1],
+    // Higher on the tall map, clear of the first pin on Charles Street.
+    get spot() { return tall.matches ? [garden[1][0] + 45, garden[1][1] - 80] : [garden[1][0], garden[1][1] - 95]; },
     place: { name: "The Public Garden", address: "Between Arlington and Charles", about: "We'll cross the footbridge and visit the bronze ducklings.", map: "Boston Public Garden, Boston, MA" },
     get dog() { return tall.matches ? [garden[1][0] + 60, 590] : [-150, 375]; }
   };

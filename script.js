@@ -10,7 +10,7 @@ const FINDS = [
 const BREAKS = [
   ["Hot chocolate", "The thick kind, by a window."],
   ["A long lunch", "Bags get their own chair."],
-  ["Cake", "One slice each. No sharing required."]
+  ["Dessert", "One each. No sharing required."]
 ];
 
 const $ = id => document.getElementById(id);
