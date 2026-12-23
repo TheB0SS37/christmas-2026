@@ -111,7 +111,7 @@ const SAYS = {
   sunshine: ["Привет!", "♪ ♫", "Fweet!", "Pretty bird!"],
   figaro: ["Hmph.", "No.", "Still no."]
 };
-for (const pet of document.querySelectorAll(".pet")) {
+for (const pet of document.querySelectorAll(".pet[data-pet]")) {
   const name = pet.dataset.pet, img = pet.querySelector("img"), say = pet.querySelector(".say");
   const usual = img.getAttribute("src");
   let taps = 0, rest;
@@ -126,6 +126,80 @@ for (const pet of document.querySelectorAll(".pet")) {
       say.textContent = "";
       img.src = usual;
     }, 1800);
+  });
+}
+
+// The dachsund is petted by dragging across him. A plain click or tap is a quick pat.
+{
+  const dog = $("doxie"), img = dog.querySelector("img");
+  const usual = img.getAttribute("src");
+  let hand = null, stroked = 0, hearted = -40, dragged = false, rest;
+
+  function heart(x, y) {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = "♥";
+    h.style.left = `${x}px`;
+    h.style.top = `${y}px`;
+    dog.append(h);
+    setTimeout(() => h.remove(), 1000);
+  }
+  function pet(amount, x, y, lean = 0) {
+    stroked += amount;
+    if (!dog.classList.contains("happy")) {
+      dog.classList.add("happy");
+      img.src = `${usual}?happy#happy`;
+    }
+    for (; stroked - hearted >= 70; hearted += 70) heart(x, y);
+    dog.style.setProperty("--lean", `${Math.max(-4, Math.min(4, lean))}deg`);
+    settle();
+  }
+  // He calms down shortly after the last stroke, but not while a hand is still on him.
+  function settle() {
+    clearTimeout(rest);
+    rest = setTimeout(() => {
+      if (hand) return;
+      dog.classList.remove("happy");
+      img.src = usual;
+      stroked = 0;
+      hearted = -40;
+    }, 1400);
+  }
+  const spot = e => {
+    const box = dog.getBoundingClientRect();
+    // Keyboard presses have no pointer position, so pat the middle of his back.
+    return e.clientX || e.clientY ? [e.clientX - box.left, e.clientY - box.top] : [box.width * .55, box.height * .5];
+  };
+
+  dog.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    hand = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    dragged = false;
+    dog.setPointerCapture(e.pointerId);
+    dog.classList.add("petting");
+  });
+  dog.addEventListener("pointermove", e => {
+    if (hand?.id !== e.pointerId) return;
+    const dx = e.clientX - hand.x, moved = Math.hypot(dx, e.clientY - hand.y);
+    if (moved < 4) return;
+    hand.x = e.clientX;
+    hand.y = e.clientY;
+    dragged = true;
+    pet(moved, ...spot(e), dx / 3);
+  });
+  const letGo = e => {
+    if (hand?.id !== e.pointerId) return;
+    hand = null;
+    dog.classList.remove("petting");
+    dog.style.setProperty("--lean", "0deg");
+    settle();
+  };
+  dog.addEventListener("pointerup", letGo);
+  dog.addEventListener("pointercancel", letGo);
+  dog.addEventListener("click", e => {
+    // Letting go after a stroke also counts as a click, so skip that one. Keyboard presses have detail 0.
+    if (dragged && e.detail) return;
+    pet(70, ...spot(e));
   });
 }
 

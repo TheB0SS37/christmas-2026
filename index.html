@@ -93,11 +93,13 @@
         <div class="tags" id="breaks"></div>
       </fieldset>
       <button class="btn" id="make" type="submit">Make my pass</button>
-      <!-- Dapple dachsund -->
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/dachsund.svg#still">
-        <img id="doxie" src="assets/drawings/dachsund.svg" width="320" height="150" alt="">
-      </picture>
+      <!-- Dapple dachsund. Pet him by dragging across him, with a mouse or a finger. -->
+      <button class="pet" id="doxie" type="button" aria-label="Pet the dachsund">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/dachsund.svg#still">
+          <img src="assets/drawings/dachsund.svg" width="320" height="150" alt="" draggable="false">
+        </picture>
+      </button>
     </form>
   </section>
 
