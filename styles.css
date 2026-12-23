@@ -149,7 +149,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 #hyrax.loud #yell { opacity: 1; }
 #hyrax.loud .yell { display: block; }
 #hyrax.loud .calm { display: none; }
-.main { padding: clamp(1.7rem, 5vw, 3.2rem); }
+.main { position: relative; padding: clamp(1.7rem, 5vw, 3.2rem); }
 .main h3 { font-weight: 400; font-style: italic; font-size: clamp(2.6rem, 9vw, 4.8rem); line-height: 1; }
 .main p { margin-top: 1rem; max-width: 29rem; }
 .main ul { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid #f7f0e344; }
@@ -159,6 +159,24 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .stub dd { margin: 0 0 1.1rem; font-size: 1.25rem; line-height: 1.3; }
 .stub dl { margin: 0; }
 .main li small { display: block; font-size: 1rem; line-height: 1.4; color: #d5dfd3; }
+
+/* The stamp thumps down once the pass is in view. */
+#stamp { position: absolute; top: 1.8rem; right: 2rem; width: 9rem; height: auto; transform: rotate(12deg); opacity: 0; }
+.stamped #stamp { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .stamped #stamp { animation: stamp .55s .35s both; }
+  .stamped { animation: thump .3s .57s; }
+}
+@keyframes stamp {
+  0% { transform: rotate(-4deg) scale(2.8); opacity: 0; animation-timing-function: ease-in; }
+  40% { transform: rotate(12deg) scale(.93); opacity: 1; }
+  60% { transform: rotate(12deg) scale(1.04); }
+  100% { transform: rotate(12deg); opacity: 1; }
+}
+@keyframes thump {
+  25% { transform: translateY(5px) rotate(.25deg); }
+  60% { transform: translateY(-2px); }
+}
 
 /* Map */
 .trip { margin-top: clamp(3.5rem, 8vw, 5rem); }
@@ -209,6 +227,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 #status { min-height: 1.7em; margin-top: .8rem; color: var(--soft); }
 
 @media (max-width: 60rem) {
+  #stamp { top: .7rem; right: .9rem; width: 5.8rem; }
   .tripBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
   .stop { position: sticky; left: auto; top: 1rem; width: auto; }
   #walker { width: 3.6rem; }
@@ -217,6 +236,8 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   #stopTools { column-gap: .7rem; }
 }
 @media (max-width: 42rem) {
+  #stamp { top: .5rem; width: 5.4rem; }
+  .main h3 + p { margin-top: 1.7rem; }
   .pass { grid-template-columns: 1fr; }
   #hyrax { margin-top: 1.5rem; }
   .tripBody { display: block; }
@@ -233,5 +254,6 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   #gift, #note, #choose, .actions, #status, #pass .lead, .trip, .home { display: none !important; }
   body { background: #fff; }
   #pass { padding: 0; }
+  #stamp { opacity: 1; animation: none; }
   .pass { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
 }

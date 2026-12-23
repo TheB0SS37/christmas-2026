@@ -104,11 +104,19 @@ function flyBird() {
 document.querySelector("form").addEventListener("change", drawPass);
 // Start fresh if the browser brings back a kept copy of the page (Back button).
 addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+// Stamp the pass when she can see it, each time she makes one.
+const inView = new IntersectionObserver(([seen]) => {
+  if (!seen.isIntersecting) return;
+  inView.disconnect();
+  document.querySelector(".pass").classList.add("stamped");
+}, { threshold: .9 });
 document.querySelector("form").addEventListener("submit", e => {
   e.preventDefault();
   drawPass();
   Route.first();
   $("pass").hidden = false;
+  document.querySelector(".pass").classList.remove("stamped");
+  inView.observe($("stamp"));
   goTo("pass");
 });
 
