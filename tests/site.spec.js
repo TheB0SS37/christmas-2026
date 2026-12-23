@@ -127,6 +127,39 @@ test.describe("map", () => {
     })).toEqual([]);
   });
 
+  test("on phones the card stays off the map, and Next stays put", async ({ page }, info) => {
+    test.skip(info.project.name !== "phone");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const [width, height] of [[375, 740], [390, 664], [360, 640], [320, 568]]) {
+      await page.setViewportSize({ width, height });
+      await page.reload();
+      await toPass(page);
+      const seen = await page.evaluate(() => {
+        const box = q => document.querySelector(q).getBoundingClientRect(), out = [];
+        for (let i = 0; i < document.querySelectorAll(".pin").length; i++) {
+          $("stopNext").click();
+          // Try other shops here too, since names and addresses vary in length.
+          for (let n = 0; n < ($("stopSwap").hidden ? 1 : 9); n++) {
+            if (n) $("stopSwap").click();
+            document.querySelector(".pin[aria-current]").click();
+            const map = box(".map"), card = box(".stop"), pin = box(".pin[aria-current]");
+            out.push({ gap: card.top - map.bottom, next: box("#stopNext").top - map.top, top: map.top, bottom: card.bottom, pin: pin.top });
+          }
+        }
+        return out;
+      });
+      const all = key => seen.map(o => o[key]);
+      expect(Math.min(...all("gap"))).toBeGreaterThanOrEqual(0);
+      expect(Math.min(...all("pin"))).toBeGreaterThanOrEqual(0);
+      // The smallest phones can't quite fit the longest names.
+      if (width < 360) continue;
+      expect(Math.min(...all("top"))).toBeGreaterThanOrEqual(-15);
+      expect(Math.max(...all("bottom"))).toBeLessThanOrEqual(height + 1);
+      // Less than half a button, so tapping again in the same place still works.
+      expect(Math.max(...all("next")) - Math.min(...all("next"))).toBeLessThan(22);
+    }
+  });
+
   test("the dachsund crosses the river on the bridge", async ({ page }) => {
     await toPass(page);
     const wet = await page.evaluate(() => {

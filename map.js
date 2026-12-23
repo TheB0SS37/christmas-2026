@@ -312,7 +312,7 @@ const Route = (() => {
     $("stopText").textContent = `${address}. ${about}`;
     const before = stops[i - 1], minutes = before && Math.round((current.w - before.w) / 75);
     $("stopWalk").textContent = !before ? "" : minutes < 2 ? `Just steps from ${before.place.name}.`
-      : `About ${minutes} minutes' walk from ${before.place.name}.`;
+      : `~${minutes} mins from ${before.place.name}.`;
     $("stopBack").hidden = current === START;
     $("stopSwap").hidden = fixed;
     $("stopSkip").hidden = fixed || slots(current.title).length < 2;
@@ -339,7 +339,7 @@ const Route = (() => {
       pin.setAttribute("aria-label", `Stop ${i + 1}: ${o.place.name}`);
       pin.style.left = x / w * 100 + "%";
       pin.style.top = y / h * 100 + "%";
-      pin.addEventListener("click", () => show(o.key));
+      pin.addEventListener("click", () => { show(o.key); reveal(pin); });
       return pin;
     }));
     show(current?.key);
@@ -359,11 +359,20 @@ const Route = (() => {
     // Later stops of the same kind move down one place in the list.
     current = after.title === title && after.slot > slot ? { key: title + (after.slot - 1) } : after;
   }
-  // On phones the info card floats over the map, so scroll until the pin is clear of it.
+  // Scroll only if needed. On phones, keep the whole map and the card under it on screen together.
   function reveal(pin) {
-    const p = pin.getBoundingClientRect(), card = document.querySelector(".stop").getBoundingClientRect();
-    const floor = matchMedia("(max-width: 42rem)").matches ? Math.min(innerHeight, card.top) : innerHeight;
-    const by = p.bottom + 12 > floor ? p.bottom + 12 - floor : p.top < 12 ? p.top - 12 : 0;
+    const p = pin.getBoundingClientRect();
+    let { top, bottom } = p, gap = 12;
+    if (matchMedia("(max-width: 42rem)").matches) {
+      ({ top, bottom } = document.querySelector(".tripBody").getBoundingClientRect());
+      gap = Math.max(0, Math.min(12, (innerHeight - (bottom - top)) / 2));
+      // If they can't both fit, show the card and as much of the map as possible, but always the pin.
+      if (bottom - top > innerHeight) {
+        top = Math.max(top, Math.min(p.top - 12, bottom - innerHeight));
+        bottom = top + innerHeight;
+      }
+    }
+    const by = bottom + gap > innerHeight ? bottom + gap - innerHeight : top < gap ? top - gap : 0;
     if (by) scrollBy({ top: by, behavior: calm ? "auto" : "smooth" });
   }
   function go(steps) {

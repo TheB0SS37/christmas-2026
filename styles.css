@@ -290,7 +290,15 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   .pass { grid-template-columns: 1fr; }
   #hyrax { margin-top: 1.5rem; }
   .tripBody { display: block; }
-  .stop { top: auto; bottom: .8rem; margin: .8rem .6rem 0; }
+  /* The card sits under the map, and short screens get a slightly smaller map so both fit. */
+  .map { width: clamp(min(100%, 18rem), (100svh - 16.5rem) * 340 / 441, 100%); margin: auto; }
+  .stop { position: static; display: flex; flex-direction: column; min-height: 14.4rem; margin-top: .6rem; padding: .7rem .9rem .4rem; }
+  .stop h4 { font-size: 1.4rem; }
+  #stopKind, #stopText, #stopWalk { font-size: 1rem; line-height: 1.35; margin-top: 0; }
+  #stopKind { font-size: .92rem; }
+  #stopTools { justify-content: space-between; gap: .2rem .7rem; margin-top: auto; padding-top: .5rem; }
+  #stopBack, #stopNext { flex: 1 1 40%; }
+  #stopTools #stopSwap { padding: .45rem 0; border: 0; background: none; text-decoration: underline; }
 
   #choose { padding-bottom: 10rem; }
   #doxie { width: 16rem; right: -1rem; bottom: -10rem; }
