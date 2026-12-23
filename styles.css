@@ -122,13 +122,18 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 
 .home { margin-top: clamp(4rem, 9vw, 6rem); }
 .home h3 { font-weight: 400; font-size: 1.9rem; line-height: 1.2; }
-.photos { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1.8rem; }
-.photos figure { margin: 0; width: min(100%, 19rem); background: var(--card); padding: .9rem .9rem 1.2rem; border: 1px solid var(--line); box-shadow: 0 14px 30px -20px #2b221d88; }
+.photos { display: flex; flex-wrap: wrap; gap: 7rem 2rem; margin-top: 6.5rem; }
+.photos figure { position: relative; margin: 0; width: min(100%, 19rem); background: var(--card); padding: .9rem .9rem 1.2rem; border: 1px solid var(--line); box-shadow: 0 14px 30px -20px #2b221d88; }
 .photos figure:first-child { transform: rotate(-1.5deg); }
 .photos figure:nth-child(2) { transform: rotate(1.2deg); }
 .photos figure:last-child { transform: rotate(-.8deg); }
 .photos figure:last-child img { object-position: top; }
 .photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+/* Each pet's drawing perches on the top edge of their photo card. */
+.photos .pal { position: absolute; right: .8rem; bottom: calc(100% - .8rem); width: 9.5rem; aspect-ratio: auto; pointer-events: none; }
+.photos .figaro { bottom: calc(100% - 1.4rem); }
+/* Sunshine is a small part of a large drawing, so this lines up the feet with the card. */
+.photos .sunshine { right: 0; top: -5.2rem; bottom: auto; width: 16rem; }
 .photos figcaption { margin-top: .8rem; line-height: 1.4; }
 .photos b { display: block; font-weight: 400; font-style: italic; font-size: 1.4rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
