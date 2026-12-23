@@ -129,21 +129,25 @@ const Route = (() => {
     place: { name: "MIT", address: "The Cambridge end of the Mass Ave bridge", about: "I'll meet you here.", map: "Harvard Bridge, Cambridge, MA" },
     get dog() { return tall.matches ? [-1678, -535] : [-1330, -900]; }
   };
+  // Always on the walk, whichever shops she picks.
+  const GARDEN = {
+    key: "garden", title: "A little wander", dot: garden[1], spot: [garden[1][0], garden[1][1] - 95],
+    place: { name: "The Public Garden", address: "Between Arlington and Charles", about: "We'll cross the footbridge and visit the bronze ducklings.", map: "Boston Public Garden, Boston, MA" },
+    get dog() { return tall.matches ? [garden[1][0] + 60, 590] : [-150, 375]; }
+  };
   let stops = [], current = null, walk = [], dogAt = null;
 
-  // The simplest walk from the bridge that passes every stop without doubling back.
+  // The simplest walk from the bridge that passes every stop, and the Garden, without doubling back.
   function findWalk() {
     const last = line => Math.max(...stops.filter(o => o.line === line).map(o => o.s));
     const onNewbury = stops.some(o => !o.onCharles), onCharles = stops.some(o => o.onCharles);
     const bridge = [C.bridgeMIT, C.beaconMass];
+    const [charlesGate, footbridge, arlingtonGate] = garden;
     const upCharles = onCharles ? upTo(charles, last(charles)) : [charles[0]];
-    if (onCharles && !onNewbury) return { line: [...bridge, C.beaconArlington, ...upCharles], via: "Beacon Street and Charles Street" };
-    if (onNewbury && !onCharles) {
-      const first = Math.min(...stops.map(o => o.s));
-      return { line: [...bridge, C.newburyMass, pointAt(newbury, first)], via: "Newbury Street" };
-    }
+    if (onCharles && !onNewbury) return { line: [...bridge, C.beaconArlington, arlingtonGate, footbridge, charlesGate, ...upCharles], via: "Beacon Street, the Public Garden and Charles Street" };
+    if (onNewbury && !onCharles) return { line: [...bridge, C.newburyMass, C.newburyArlington, arlingtonGate, footbridge], via: "Newbury Street and the Public Garden" };
     return {
-      line: [...bridge, C.newburyMass, C.newburyArlington, ...[...garden].reverse(), ...upCharles],
+      line: [...bridge, C.newburyMass, C.newburyArlington, arlingtonGate, footbridge, charlesGate, ...upCharles],
       via: "Newbury Street, the Public Garden, Charles Street, then home along Beacon Street", loop: true
     };
   }
@@ -300,16 +304,16 @@ const Route = (() => {
       $("stopText").textContent = "Pick a few things above and they'll show up here.";
       return;
     }
-    const { name, address, about, map } = current.place, isStart = current === START;
+    const { name, address, about, map } = current.place, fixed = !PLACES[current.title];
     $("stopKind").textContent = `Stop ${i + 1} of ${stops.length}: ${current.title}`;
     $("stopName").textContent = name;
     $("stopText").textContent = `${address}. ${about}`;
     const before = stops[i - 1], minutes = before && Math.round((current.w - before.w) / 75);
     $("stopWalk").textContent = !before ? "" : minutes < 2 ? `Just steps from ${before.place.name}.`
       : `About ${minutes} minutes' walk from ${before.place.name}.`;
-    $("stopBack").hidden = isStart;
-    $("stopSwap").hidden = isStart;
-    $("stopSkip").hidden = isStart || slots(current.title).length < 2;
+    $("stopBack").hidden = current === START;
+    $("stopSwap").hidden = fixed;
+    $("stopSkip").hidden = fixed || slots(current.title).length < 2;
     $("stopNext").textContent = i === stops.length - 1 ? "Start over" : "Next stop";
     $("stopLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(map || `${name}, ${address}, Boston, MA`);
   }
@@ -318,7 +322,9 @@ const Route = (() => {
     Object.keys(chosen).forEach(title => { if (!titles.includes(title)) delete chosen[title]; });
     stops = plan(titles);
     walk = findWalk();
+    if (stops.length) stops.push(GARDEN);
     stops.forEach(o => { o.w = along(walk.line, o.dot); });
+    stops.sort((a, b) => a.w - b.w);
     $("via").textContent = walk.via;
     if (stops.length) stops.unshift(START);
     drawStreets();
