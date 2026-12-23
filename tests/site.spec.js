@@ -81,6 +81,22 @@ test.describe("pass", () => {
     })).toEqual([]);
   });
 
+  test("the stamp doesn't widen the page as it lands", async ({ page }) => {
+    await toChoices(page);
+    await page.evaluate(() => {
+      window.widest = 0;
+      (function watch() {
+        widest = Math.max(widest, document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        requestAnimationFrame(watch);
+      })();
+    });
+    await page.locator(".tag input").first().evaluate(e => { e.checked = true; });
+    await page.click("#make");
+    await expect(page.locator(".stamped")).toHaveCount(1);
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => widest)).toBe(0);
+  });
+
   test("nothing is stored, and a refresh starts over", async ({ page }) => {
     await toPass(page);
     expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);

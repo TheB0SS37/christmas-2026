@@ -176,6 +176,8 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .main li small { display: block; font-size: 1rem; line-height: 1.4; color: #d5dfd3; }
 
 /* The stamp thumps down once the pass is in view. */
+/* It starts out oversized, so clip it at the edge of the screen to stop the page widening. */
+#pass { overflow-x: clip; }
 #stamp { position: absolute; top: 1.8rem; right: 2rem; width: 9rem; height: auto; transform: rotate(12deg); opacity: 0; }
 .stamped #stamp { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
