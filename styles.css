@@ -283,6 +283,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   #stopTools { column-gap: .7rem; }
 }
 @media (max-width: 42rem) {
+  .photos { justify-content: center; }
   .photos .figaro .say { font-size: 1.1rem; }
   #stamp { top: .5rem; width: 5.4rem; }
   .main h3 + p { margin-top: 1.7rem; }
