@@ -111,13 +111,14 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .pin:hover { transform: scale(1.1); }
 .pin[aria-current] { background: var(--green); transform: scale(1.22); z-index: 1; }
 #walker { position: absolute; width: 5.2rem; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
-.stop { position: absolute; left: 13%; top: 25%; width: 29rem; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1.2rem 1.1rem; box-shadow: 0 14px 30px -20px #2b221d; }
+.stop { position: absolute; left: 13%; top: 25%; width: 35rem; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1.2rem 1.1rem; box-shadow: 0 14px 30px -20px #2b221d; }
 .stop h4 { margin: 0; font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
 #stopKind { font-size: 1rem; line-height: 1.4; color: var(--ribbon); }
 #stopText, #stopWalk { font-size: 1.05rem; line-height: 1.4; color: var(--soft); margin-top: .2rem; }
-#stopTools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin-top: .8rem; }
+#stopTools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; margin-top: .8rem; }
 #stopTools .btn { padding: .45rem .9rem; font-size: 1.05rem; }
-#stopTools a { color: var(--ribbon); font-size: 1.05rem; padding: .45rem 0; }
+#stopTools a, .link { color: var(--ribbon); font-size: 1.05rem; padding: .45rem 0; }
+.link { background: none; border: 0; text-decoration: underline; }
 
 .home { margin-top: clamp(4rem, 9vw, 6rem); }
 .home h3 { font-weight: 400; font-size: 1.9rem; line-height: 1.2; }
@@ -137,7 +138,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   .tripBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
   .stop { position: sticky; left: auto; top: 1rem; width: auto; }
   #walker { width: 3.6rem; }
-  .pin { width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; }
+  .pin { width: 1.9rem; height: 1.9rem; margin: -.95rem 0 0 -.95rem; font-size: 1rem; }
 }
 @media (max-width: 42rem) {
   .pass { grid-template-columns: 1fr; }

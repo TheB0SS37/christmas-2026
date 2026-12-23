@@ -45,9 +45,8 @@ function drawPass() {
   const chosen = picks();
   $("list").replaceChildren(...(chosen.length ? chosen : ["Whatever catches her eye"]).map(text => {
     const li = document.createElement("li");
-    const place = Route.placeFor(text);
     li.textContent = text;
-    if (place) {
+    for (const place of Route.placesFor(text)) {
       const where = document.createElement("small");
       where.textContent = `${place.name}, ${place.address}`;
       li.append(where);
@@ -83,7 +82,7 @@ document.querySelector("form").addEventListener("submit", e => {
 $("send").addEventListener("click", async () => {
   const chosen = picks();
   const text = "I'm claiming my Beacon Street shopping spree! On my list: " +
-    (chosen.length ? chosen.map(text => `${text} (${Route.placeFor(text)?.name || "anywhere"})`).join(", ") : "whatever catches my eye") + ". How about this day: ";
+    (chosen.length ? chosen.map(text => `${text} (${Route.placesFor(text).map(place => place.name).join(", ")})`).join(", ") : "whatever catches my eye") + ". How about this day: ";
   if (navigator.share) {
     try { await navigator.share({ text }); return; }
     catch (err) { if (err.name === "AbortError") return; }
@@ -97,6 +96,7 @@ $("send").addEventListener("click", async () => {
 });
 $("stopNext").addEventListener("click", Route.next);
 $("stopSwap").addEventListener("click", () => { Route.swap(); drawPass(); });
+$("stopSkip").addEventListener("click", () => { Route.skip(); drawPass(); $("stopNext").focus({ preventScroll: true }); });
 Route.onTurn(drawPass);
 
 let hush;

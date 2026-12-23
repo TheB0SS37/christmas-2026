@@ -1,10 +1,17 @@
 // Places for each choice, using the same titles as in script.js.
-// The first place in each list is the one shown to start with.
+// The first place in each list is the one shown to start with, unless HOW_MANY says to show more.
+const HOW_MANY = { "Something to wear": 3 };
 const PLACES = {
   "Something to wear": [
+    { name: "Abercrombie & Fitch", address: "321 Newbury St", at: [42.3487637, -71.0859385], about: "Casual clothes and good jeans." },
+    { name: "Zara", address: "212 Newbury St", at: [42.3498945, -71.0806834], about: "On-trend clothes, shoes and accessories." },
     { name: "Crush Boutique", address: "138 Charles St", at: [42.3597588, -71.0709695], about: "Contemporary designer clothes." },
+    { name: "Madewell", address: "329 Newbury St", at: [42.3487679, -71.086402], about: "Denim, shoes and bags." },
+    { name: "Reformation", address: "353 Newbury St", at: [42.3485265, -71.0874084], about: "Dresses, mostly. Very good ones." },
+    { name: "Anthropologie", address: "82 Newbury St", at: [42.3515462, -71.07451], about: "Clothes, and pretty things for home." },
     { name: "Miss Mia Boutique", address: "264 Newbury St", at: [42.3492038, -71.0831344], about: "Women's clothing on Newbury." },
-    { name: "December Thieves", address: "122 Charles St", at: [42.3593224, -71.0709001], about: "Clothes, jewelry and gifts." }
+    { name: "December Thieves", address: "122 Charles St", at: [42.3593224, -71.0709001], about: "Clothes, jewelry and gifts." },
+    { name: "Brandy Melville", address: "284 Newbury St", at: [42.3489561, -71.0842369], about: "Tees, knits and basics." }
   ],
   "Something that sparkles": [
     { name: "Small Pleasures", address: "142 Newbury St", at: [42.3508578, -71.077211], about: "Antique jewelry." },
@@ -112,8 +119,16 @@ const Route = (() => {
     return [...out, pointAt(line, s)];
   }
 
-  const swaps = {};
-  const placeFor = title => PLACES[title]?.[swaps[title] || 0];
+  // Which places are on the route for each choice, as positions in PLACES.
+  const chosen = {};
+  const slots = title => chosen[title] ??= (PLACES[title] || []).slice(0, HOW_MANY[title] || 1).map((_, i) => i);
+  const placesFor = title => slots(title).map(i => PLACES[title][i]);
+
+  const START = {
+    key: "start", title: "Where we start", w: 0, dot: C.bridgeMIT, spot: C.bridgeMIT,
+    place: { name: "MIT", address: "The Cambridge end of the Mass Ave bridge", about: "I'll meet you here.", map: "Harvard Bridge, Cambridge, MA" },
+    get dog() { return tall.matches ? [-1678, -535] : [-1330, -900]; }
+  };
   let stops = [], current = null, walk = [], dogAt = null;
 
   // The simplest walk from the bridge that passes every stop without doubling back.
@@ -135,23 +150,24 @@ const Route = (() => {
 
   // Put the stops in walking order, then nudge pins apart so none overlap.
   function plan(titles) {
-    const all = titles.filter(placeFor).map(title => {
-      const place = placeFor(title), p = flat(place.at);
+    const all = titles.flatMap(title => placesFor(title).map((place, slot) => ({ title, place, slot }))).map(({ title, place, slot }) => {
+      const p = flat(place.at);
       const onCharles = place.at[0] > 42.355;
       const line = onCharles ? charles : newbury;
-      return { title, place, onCharles, line, s: along(line, p) };
+      return { key: title + slot, title, slot, place, onCharles, line, s: along(line, p) };
     });
-    const min = 42 / view().k;
+    const min = (tall.matches ? 34 : 42) / view().k;
     const result = [];
     for (const side of [false, true]) {
       const group = all.filter(o => o.onCharles === side).sort((a, b) => a.s - b.s);
       const line = side ? charles : newbury, out = 32 / view().k;
-      const zigzag = (group.length - 1) * min > (side ? 445 : 1150);
+      const zigzag = (group.length - 1) * min > (side ? 445 : 1440);
       for (const lane of zigzag ? [0, 1] : [0]) {
         const row = group.filter((_, i) => !zigzag || i % 2 === lane);
         row.forEach((o, i) => { o.pin = i ? Math.max(o.s, row[i - 1].pin + min) : o.s; });
         const shift = row.reduce((sum, o) => sum + o.pin - o.s, 0) / (row.length || 1);
-        const lowest = row.length ? Math.max(-shift, 20 - row[0].pin) : 0;
+        const slide = Math.min(-shift, (side ? 700 : 1530) - row.at(-1)?.pin);
+        const lowest = row.length ? Math.max(slide, 20 - row[0].pin) : 0;
         row.forEach(o => {
           o.pin += lowest;
           const base = pointAt(line, o.pin), dir = lane ? 1 : -1;
@@ -191,7 +207,7 @@ const Route = (() => {
     const pond = put(garden[1]), start = put(C.bridgeMIT), street = tall.matches ? 13 : 15;
     const [mx, my] = put(tall.matches ? [-1530, -930] : [-1560, -965]);
     const [kx, ky] = put(tall.matches ? [-1050, -960] : [-1130, -960]);
-    const riverAt = put(tall.matches ? [-900, -440] : [-370, -480]);
+    const riverAt = put(tall.matches ? [-900, -440] : [-140, -930]);
     const mid = pts => put(pts.reduce((s, p) => [s[0] + p[0] / pts.length, s[1] + p[1] / pts.length], [0, 0]));
     const park = [C.beaconCharles, C.beaconArlington, C.boylstonArlington, C.boylstonCharles];
     const common = [C.beaconCharles, C.beaconPark, C.tremontPark, C.boylstonTremont, C.boylstonCharles];
@@ -219,12 +235,12 @@ const Route = (() => {
       ${walk.loop ? `<path class="wayHome" d="${path([C.beaconCharles, C.beaconArlington, C.beaconMass])}"/>` : ""}
       <path class="walk" d="${path(walk.line)}"/><path class="walked" id="walked"/>
       <g fill="#8c2332" stroke="#fbf5e8" stroke-width="1.2">${arrows.join("")}</g>
-      ${stops.map(o => `<path d="${path([o.dot, o.spot])}" stroke="#8c2332" stroke-width="1.5"/><circle cx="${put(o.dot)[0]}" cy="${put(o.dot)[1]}" r="4" fill="#8c2332"/>`).join("")}
+      ${stops.filter(o => o !== START).map(o => `<path d="${path([o.dot, o.spot])}" stroke="#8c2332" stroke-width="1.5"/><circle cx="${put(o.dot)[0]}" cy="${put(o.dot)[1]}" r="4" fill="#8c2332"/>`).join("")}
       <circle cx="${start[0]}" cy="${start[1]}" r="6" fill="#1f3d33" stroke="#fffaf0" stroke-width="2"/>
       ${label(walk.loop ? "Beacon Street, our way home" : "Beacon Street", C.beaconMass, C.beaconArlington, .5, tall.matches ? 17 : -10, street)}
       ${label("Newbury Street", C.newburyMass, C.newburyArlington, .5, tall.matches ? -11 : 22, street)}
       ${label("Charles Street", C.boylstonCharles, C.beaconCharles, .5, tall.matches ? -8 : -12, street)}
-      ${label("Mass Ave Bridge", C.beaconMass, C.bridgeMIT, .56, -10, 13)}
+      ${label("Mass Ave Bridge", C.beaconMass, C.bridgeMIT, tall.matches ? .5 : .56, tall.matches ? 18 : -10, 13)}
       <g text-anchor="middle" font-size="13" font-style="italic">
         ${tall.matches
           ? `<text x="${gx + 22}" y="${gy + 8}" fill="#3f5a3b" font-size="11">Public</text><text x="${gx + 22}" y="${gy + 19}" fill="#3f5a3b" font-size="11">Garden</text>`
@@ -239,7 +255,7 @@ const Route = (() => {
         <path d="M-10 -5 V9 M-5 -5 V9 M0 -5 V9 M5 -5 V9 M10 -5 V9"/>
       </g>
       <text x="${mx + (tall.matches ? 0 : 27)}" y="${my + (tall.matches ? 28 : 8)}" text-anchor="${tall.matches ? "middle" : "start"}" font-size="15">MIT</text>
-      <text x="${start[0] + (tall.matches ? 0 : -12)}" y="${start[1] + (tall.matches ? 21 : 5)}" text-anchor="${tall.matches ? "middle" : "end"}" font-size="14">Start</text>`;
+      ${tall.matches ? "" : `<text x="${start[0] - 25}" y="${start[1] + 5}" text-anchor="end" font-size="14">Start</text>`}`;
   }
 
   const at = p => {
@@ -268,14 +284,14 @@ const Route = (() => {
     dogAt = { spot, w, walk };
   }
 
-  function show(title) {
-    current = stops.find(o => o.title === title) || stops[0] || null;
+  function show(key) {
+    current = stops.find(o => o.key === key) || stops[0] || null;
     const i = stops.indexOf(current);
     document.querySelectorAll(".pin").forEach((pin, n) => {
       if (n === i) pin.setAttribute("aria-current", "true"); else pin.removeAttribute("aria-current");
     });
     $("stopTools").hidden = !current;
-    moveDog(current ? current.dog : tall.matches ? [240, -330] : [-1330, -900], current?.w);
+    moveDog((current || START).dog, current?.w);
     $("walked").setAttribute("d", current ? path(upTo(walk.line, current.w)) : "");
     if (!current) {
       $("stopKind").textContent = "Our walk";
@@ -284,23 +300,26 @@ const Route = (() => {
       $("stopText").textContent = "Pick a few things above and they'll show up here.";
       return;
     }
-    const { name, address, about } = current.place;
+    const { name, address, about, map } = current.place, isStart = current === START;
     $("stopKind").textContent = `Stop ${i + 1} of ${stops.length}: ${current.title}`;
     $("stopName").textContent = name;
     $("stopText").textContent = `${address}. ${about}`;
-    const before = stops[i - 1], minutes = Math.round((current.w - (before?.w || 0)) / 75);
-    $("stopWalk").textContent = minutes < 2 ? `Just steps from ${before ? before.place.name : "the start"}.`
-      : `About ${minutes} minutes' walk from ${before ? before.place.name : "MIT"}.`;
-    $("stopNext").hidden = stops.length < 2;
-    $("stopNext").textContent = i === stops.length - 1 ? "Back to the first" : "Next stop";
-    $("stopLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${name}, ${address}, Boston, MA`);
+    const before = stops[i - 1], minutes = before && Math.round((current.w - before.w) / 75);
+    $("stopWalk").textContent = !before ? "" : minutes < 2 ? `Just steps from ${before.place.name}.`
+      : `About ${minutes} minutes' walk from ${before.place.name}.`;
+    $("stopSwap").hidden = isStart;
+    $("stopSkip").hidden = isStart || slots(current.title).length < 2;
+    $("stopNext").textContent = i === stops.length - 1 ? "Back to the start" : "Next stop";
+    $("stopLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(map || `${name}, ${address}, Boston, MA`);
   }
 
   function draw(titles) {
+    Object.keys(chosen).forEach(title => { if (!titles.includes(title)) delete chosen[title]; });
     stops = plan(titles);
     walk = findWalk();
     stops.forEach(o => { o.w = along(walk.line, o.dot); });
     $("via").textContent = walk.via;
+    if (stops.length) stops.unshift(START);
     drawStreets();
     $("pins").replaceChildren(...stops.map((o, i) => {
       const pin = document.createElement("button");
@@ -311,20 +330,31 @@ const Route = (() => {
       pin.setAttribute("aria-label", `Stop ${i + 1}: ${o.place.name}`);
       pin.style.left = x / w * 100 + "%";
       pin.style.top = y / h * 100 + "%";
-      pin.addEventListener("click", () => show(o.title));
+      pin.addEventListener("click", () => show(o.key));
       return pin;
     }));
-    show(current?.title);
+    show(current?.key);
   }
 
+  // Change just this stop, skipping places already on the route.
   function swap() {
-    swaps[current.title] = ((swaps[current.title] || 0) + 1) % PLACES[current.title].length;
+    const mine = slots(current.title), all = PLACES[current.title].length;
+    let i = mine[current.slot];
+    do i = (i + 1) % all; while (mine.includes(i) && i !== mine[current.slot]);
+    mine[current.slot] = i;
+  }
+  function skip() {
+    const after = stops[stops.indexOf(current) + 1] || stops[stops.indexOf(current) - 1];
+    const { title, slot } = current;
+    slots(title).splice(slot, 1);
+    // Later stops of the same kind move down one place in the list.
+    current = after.title === title && after.slot > slot ? { key: title + (after.slot - 1) } : after;
   }
   function next() {
     const i = (stops.indexOf(current) + 1) % stops.length;
-    show(stops[i].title);
+    show(stops[i].key);
     $("pins").children[i].scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
   }
-  const first = () => show(stops[0]?.title);
-  return { draw, swap, next, first, placeFor, onTurn: fn => tall.addEventListener("change", fn) };
+  const first = () => show(stops[0]?.key);
+  return { draw, swap, skip, next, first, placesFor, onTurn: fn => tall.addEventListener("change", fn) };
 })();
