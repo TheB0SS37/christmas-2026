@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" width="360" height="330">
-  <path d="M182 110 C190 138 194 160 205 187" fill="none" stroke="#d9c7a5" stroke-width="2.5"/>
   <g transform="translate(205 188) rotate(9)">
     <path d="M-10 0 L8 -30 Q10 -33 14 -33 H122 Q128 -33 128 -27 V37 Q128 43 122 43 H14 Q10 43 8 40 L-10 10Z" transform="translate(0 -1)" fill="#fffaf0" stroke="#d9c7a5" stroke-width="2"/>
     <circle cx="3" cy="3" r="5" fill="#8c2332"/><circle cx="3" cy="3" r="2.4" fill="#f1e4cb"/>
@@ -8,4 +7,6 @@
       <text x="19" y="27">From Ian</text>
     </g>
   </g>
+  <!-- The string runs from behind the knot, over the edge of the tag and into the hole. -->
+  <path d="M182 110 C189 138 196 166 207.5 191.4" fill="none" stroke="#c9b083" stroke-width="2.5" stroke-linecap="round"/>
 </svg>
