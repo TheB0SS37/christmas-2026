@@ -34,7 +34,7 @@
       <!-- YOUR NOTE: change these words to sound like you. -->
       <h2 tabindex="-1">Claire,</h2>
       <p>You are so good at finding the perfect thing for everyone else. This one is for you.</p>
-      <p>I'm taking you on a shopping spree. We'll start on Beacon Street in Boston and wander wherever you like. You choose, I carry the bags, and it's all my treat.</p>
+      <p>I'm taking you on a shopping spree. We'll start at MIT, walk over the Mass Ave bridge to Beacon Street, and wander wherever you like. You choose, I carry the bags, and it's all my treat.</p>
       <p>There's only one rule: nothing practical, unless you really love it.</p>
       <p>Sunshine has looked over the plan and approves. I also asked the hyraxes. They screamed, so I'm taking that as a yes. Daisy just heard the word "treat" and is ready to go.</p>
       <p class="sign">All my love</p>
@@ -88,8 +88,8 @@
         </div>
         <div class="stub">
           <dl>
-            <dt>Starting on</dt><dd>Beacon Street, Boston</dd>
-            <dt>Then</dt><dd>Charles Street, the Public Garden, Newbury Street</dd>
+            <dt>Starting at</dt><dd>MIT, by the Mass Ave bridge</dd>
+            <dt>Then</dt><dd>Beacon Street, Charles Street, the Public Garden, Newbury Street</dd>
             <dt>Paid for by</dt><dd>Me</dd>
             <dt>Bags carried by</dt><dd>Me and one hyrax</dd>
             <dt>Approved by</dt><dd>Sunshine and Daisy</dd>
@@ -103,6 +103,31 @@
         <button class="btn plain" id="print" type="button">Print it</button>
       </div>
       <p id="status" role="status"></p>
+      <div class="trip">
+        <h3>Where we're going</h3>
+        <div class="tripBody">
+          <div class="map">
+            <svg id="streets" role="img" aria-label="Map of our walk from MIT, over the Mass Ave bridge, along Beacon Street, up Charles Street, through the Public Garden and along Newbury Street"></svg>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/dachsund.svg#still">
+              <img id="walker" src="assets/drawings/dachsund.svg" width="320" height="150" alt="">
+            </picture>
+            <div id="pins"></div>
+          </div>
+          <div class="stop">
+            <div aria-live="polite">
+              <p id="stopKind"></p>
+              <h4 id="stopName"></h4>
+              <p id="stopText"></p>
+            </div>
+            <div id="stopTools">
+              <button class="btn" id="stopNext" type="button">Next stop</button>
+              <button class="btn plain" id="stopSwap" type="button">Try another place</button>
+              <a id="stopLink" target="_blank" rel="noopener noreferrer">Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="home">
         <h3>Waiting to inspect the bags</h3>
         <div class="photos">
@@ -125,6 +150,7 @@
 </main>
 <noscript><p style="padding:2rem;text-align:center">Please turn on JavaScript to open your present.</p></noscript>
 
+<script src="map.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

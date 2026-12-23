@@ -94,6 +94,28 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .stub dt { font-size: .98rem; opacity: .85; }
 .stub dd { margin: 0 0 1.1rem; font-size: 1.25rem; line-height: 1.3; }
 .stub dl { margin: 0; }
+.main li small { display: block; font-size: 1rem; line-height: 1.4; color: #d5dfd3; }
+
+/* Map */
+.trip { margin-top: clamp(3.5rem, 8vw, 5rem); }
+.trip h3 { font-weight: 400; font-size: 1.9rem; line-height: 1.2; margin-bottom: 1.4rem; }
+.tripBody { position: relative; }
+.map { position: relative; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+#streets { display: block; width: 100%; height: auto; font-family: var(--serif); fill: var(--ink); }
+.walk { fill: none; stroke: var(--ribbon); stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; stroke-linejoin: round; }
+.pin { position: absolute; width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; padding: 0; border: 2px solid var(--card); border-radius: 50%; background: var(--ribbon); color: var(--card); font-size: 1.1rem; line-height: 1; box-shadow: 0 3px 8px -2px #2b221d99; transition: transform .2s, background .2s; }
+.pin::after { content: ""; position: absolute; inset: -.3rem; border-radius: 50%; }
+.pin:hover { transform: scale(1.1); }
+.pin[aria-current] { background: var(--green); transform: scale(1.22); z-index: 1; }
+#walker { position: absolute; width: 5.2rem; height: auto; transform: translate(-50%, -50%); pointer-events: none; transition: left 1.1s ease-in-out, top 1.1s ease-in-out; }
+.stop { position: absolute; left: 13%; top: 25%; width: 29rem; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1.2rem 1.1rem; box-shadow: 0 14px 30px -20px #2b221d; }
+.stop h4 { margin: 0; font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
+#stopKind { font-size: 1rem; line-height: 1.4; color: var(--ribbon); }
+#stopText { font-size: 1.05rem; line-height: 1.4; color: var(--soft); margin-top: .2rem; }
+#stopTools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin-top: .8rem; }
+#stopTools .btn { padding: .45rem .9rem; font-size: 1.05rem; }
+#stopTools a { color: var(--ribbon); font-size: 1.05rem; padding: .45rem 0; }
+
 .home { margin-top: clamp(4rem, 9vw, 6rem); }
 .home h3 { font-weight: 400; font-size: 1.9rem; line-height: 1.2; }
 .photos { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1.8rem; }
@@ -108,9 +130,18 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
 #status { min-height: 1.7em; margin-top: .8rem; color: var(--soft); }
 
+@media (max-width: 60rem) {
+  .tripBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .stop { position: sticky; left: auto; top: 1rem; width: auto; }
+  #walker { width: 3.6rem; }
+  .pin { width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; }
+}
 @media (max-width: 42rem) {
   .pass { grid-template-columns: 1fr; }
   #hyrax { margin-top: 1.5rem; }
+  .tripBody { display: block; }
+  .stop { top: auto; bottom: .8rem; margin: .8rem .6rem 0; }
+  .pin { scroll-margin: 5rem 0 20rem; }
   #choose { padding-bottom: 10rem; }
   #doxie { width: 16rem; right: -1rem; bottom: -10rem; }
   .stub { border-left: 0; border-top: 2px dashed var(--paper); border-radius: 0 0 4px 4px; }
@@ -119,7 +150,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
   *, *::before { transition: none !important; }
 }
 @media print {
-  #gift, #note, #choose, .actions, #status, #pass .lead, .home { display: none !important; }
+  #gift, #note, #choose, .actions, #status, #pass .lead, .trip, .home { display: none !important; }
   body { background: #fff; }
   #pass { padding: 0; }
   .pass { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }

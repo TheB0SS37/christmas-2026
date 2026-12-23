@@ -45,9 +45,16 @@ function drawPass() {
   const chosen = picks();
   $("list").replaceChildren(...(chosen.length ? chosen : ["Whatever catches her eye"]).map(text => {
     const li = document.createElement("li");
+    const place = Route.placeFor(text);
     li.textContent = text;
+    if (place) {
+      const where = document.createElement("small");
+      where.textContent = `${place.name}, ${place.address}`;
+      li.append(where);
+    }
     return li;
   }));
+  Route.draw(chosen);
 }
 
 $("box").addEventListener("click", () => {
@@ -68,6 +75,7 @@ addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 document.querySelector("form").addEventListener("submit", e => {
   e.preventDefault();
   drawPass();
+  Route.first();
   $("pass").hidden = false;
   goTo("pass");
 });
@@ -75,7 +83,7 @@ document.querySelector("form").addEventListener("submit", e => {
 $("send").addEventListener("click", async () => {
   const chosen = picks();
   const text = "I'm claiming my Beacon Street shopping spree! On my list: " +
-    (chosen.length ? chosen.join(", ") : "whatever catches my eye") + ". How about this day: ";
+    (chosen.length ? chosen.map(text => `${text} (${Route.placeFor(text)?.name || "anywhere"})`).join(", ") : "whatever catches my eye") + ". How about this day: ";
   if (navigator.share) {
     try { await navigator.share({ text }); return; }
     catch (err) { if (err.name === "AbortError") return; }
@@ -87,6 +95,10 @@ $("send").addEventListener("click", async () => {
     $("status").textContent = text;
   }
 });
+$("stopNext").addEventListener("click", Route.next);
+$("stopSwap").addEventListener("click", () => { Route.swap(); drawPass(); });
+Route.onTurn(drawPass);
+
 let hush;
 $("hyrax").addEventListener("click", () => {
   clearTimeout(hush);
