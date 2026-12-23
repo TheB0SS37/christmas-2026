@@ -73,10 +73,19 @@
         <legend>For you</legend>
         <div class="tags" id="finds">
         <!-- Figaro -->
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/figaro.svg#still">
-          <img id="figaro" src="assets/drawings/figaro.svg" width="240" height="140" alt="">
-        </picture>
+        <button class="pet" id="figaro" type="button" data-pet="figaro" aria-label="Pet Figaro">
+          <span class="say" role="status"></span>
+          <span class="layers">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/figaro.svg#still">
+              <img src="assets/drawings/figaro.svg" width="240" height="140" alt="">
+            </picture>
+            <img class="head" src="assets/drawings/figaro-head.svg" width="240" height="140" alt="">
+            <img class="face" src="assets/drawings/figaro-face.svg" width="240" height="140" alt="">
+            <img class="face open" src="assets/drawings/figaro-eyes.svg" width="240" height="140" alt="">
+            <img class="face shut" src="assets/drawings/figaro-eyes-shut.svg" width="240" height="140" alt="">
+          </span>
+        </button>
         </div>
       </fieldset>
       <fieldset>
@@ -181,10 +190,19 @@
             <figcaption><b>Daisy</b>Will be checking for more snacks.</figcaption>
           </figure>
           <figure>
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/figaro.svg#still">
-              <img class="pal figaro" src="assets/drawings/figaro.svg" width="240" height="140" alt="">
-            </picture>
+            <button class="pet pal figaro" type="button" data-pet="figaro" aria-label="Pet Figaro">
+              <span class="say" role="status"></span>
+              <span class="layers">
+                <picture>
+                  <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/figaro.svg#still">
+                  <img src="assets/drawings/figaro.svg" width="240" height="140" alt="">
+                </picture>
+                <img class="head" src="assets/drawings/figaro-head.svg" width="240" height="140" alt="">
+                <img class="face" src="assets/drawings/figaro-face.svg" width="240" height="140" alt="">
+                <img class="face open" src="assets/drawings/figaro-eyes.svg" width="240" height="140" alt="">
+                <img class="face shut" src="assets/drawings/figaro-eyes-shut.svg" width="240" height="140" alt="">
+              </span>
+            </button>
             <img src="assets/figaro.webp" width="540" height="628" alt="Figaro, a fluffy black and white cat, lounging on a windowsill">
             <figcaption><b>Figaro</b>Supervising from Baltimore.</figcaption>
           </figure>

@@ -85,7 +85,19 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .tag input:checked + span::before { background: var(--ribbon); border-color: var(--paper); }
 .tag input:focus-visible + span { outline: 3px solid var(--ribbon); outline-offset: 4px; }
 #finds { position: relative; }
-#figaro { position: absolute; z-index: 1; right: .2rem; bottom: calc(100% - 1.8rem); width: 12rem; height: auto; pointer-events: none; }
+/* His paw and tail hang over the card below, but only the part above it takes taps. */
+#figaro { position: absolute; z-index: 1; right: .2rem; bottom: 100%; width: 12rem; height: 5.2rem; }
+#figaro .layers { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+/* Tapped, he shuts his eyes and slowly turns his head away. */
+#figaro .say { right: 88%; top: -1rem; }
+.shut { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .head, .face { transform-origin: 30% 52.9%; transition: transform .7s cubic-bezier(.45, 0, .2, 1), opacity .2s .15s; }
+  .happy .head { transform: translateY(2%) rotate(-9deg); }
+  .happy .face { transform: translateY(2%) rotate(-9deg) translate(-3.75%, -1.4%) scaleX(.84); }
+  .happy .open { opacity: 0; }
+  .happy .shut { opacity: 1; }
+}
 #make { margin-top: 2.5rem; }
 
 /* Pass */
@@ -143,6 +155,7 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 /* Each pet's drawing perches on the top edge of their photo card. */
 .photos .pal { position: absolute; right: .8rem; bottom: calc(100% - .8rem); width: 9.5rem; aspect-ratio: auto; pointer-events: none; }
 .photos .figaro { bottom: calc(100% - 1.4rem); }
+.photos .figaro .say { right: 92%; }
 /* As on the gift, the button covers just him, with his feet on the card. */
 .photos .sunshine { right: .6rem; top: -3.9rem; bottom: auto; width: 3.6rem; height: 5.3rem; }
 .photos .sunshine img { position: absolute; right: -.6rem; top: -1.3rem; width: 16rem; max-width: none; pointer-events: none; }

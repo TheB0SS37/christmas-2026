@@ -108,7 +108,8 @@ Route.onTurn(drawPass);
 // What each pet says when tapped, in turn.
 const SAYS = {
   daisy: ["Treat?", "Treat!", "TREAT!!"],
-  sunshine: ["Привет!", "♪ ♫", "Fweet!", "Pretty bird!"]
+  sunshine: ["Привет!", "♪ ♫", "Fweet!", "Pretty bird!"],
+  figaro: ["Hmph.", "No.", "Still no."]
 };
 for (const pet of document.querySelectorAll(".pet")) {
   const name = pet.dataset.pet, img = pet.querySelector("img"), say = pet.querySelector(".say");
