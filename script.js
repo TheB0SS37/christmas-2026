@@ -104,6 +104,28 @@ $("stopSwap").addEventListener("click", () => { Route.swap(); drawPass(); });
 $("stopSkip").addEventListener("click", () => { Route.skip(); drawPass(); $("stopNext").focus({ preventScroll: true }); });
 Route.onTurn(drawPass);
 
+// What each pet says when tapped, in turn.
+const SAYS = {
+  daisy: ["Treat?", "Treat!", "TREAT!!"]
+};
+for (const pet of document.querySelectorAll(".pet")) {
+  const name = pet.dataset.pet, img = pet.querySelector("img"), say = pet.querySelector(".say");
+  const usual = img.getAttribute("src");
+  let taps = 0, rest;
+  pet.addEventListener("click", () => {
+    clearTimeout(rest);
+    say.textContent = SAYS[name][taps++ % SAYS[name].length];
+    pet.classList.add("happy");
+    // The "?happy" keeps this copy's animation separate from the other drawings of the same pet.
+    img.src = `${usual}?happy#happy`;
+    rest = setTimeout(() => {
+      pet.classList.remove("happy");
+      say.textContent = "";
+      img.src = usual;
+    }, 1800);
+  });
+}
+
 let hush;
 $("hyrax").addEventListener("click", () => {
   clearTimeout(hush);

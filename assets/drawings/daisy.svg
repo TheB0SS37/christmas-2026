@@ -3,20 +3,29 @@
     #tail { transform-origin: 148px 112px; animation: wag .45s ease-in-out infinite alternate; }
     @keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(14deg); } }
     svg:target #tail { animation: none; }
+    /* daisy.svg#happy is what shows when she's tapped. */
+    #happy:target #tail { animation-duration: .13s; }
+    #happy:target #head { transform-origin: 110px 98px; animation: wiggle .32s ease-in-out infinite alternate; }
+    #happy:target #tongue { transform-origin: 110px 86px; transform: scaleY(1.6); }
+    @keyframes wiggle { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
   </style>
+  <g id="happy">
   <path id="tail" d="M148 112 C184 106 206 78 196 38" fill="none" stroke="#dfba84" stroke-width="13" stroke-linecap="round"/>
   <path d="M44 122 C44 92 80 80 110 80 C150 80 186 90 186 122Z" fill="#eccb98"/>
+  <g id="head">
   <path d="M110 14 C138 14 150 34 148 60 C147 84 132 104 110 104 C88 104 73 84 72 60 C70 34 82 14 110 14Z" fill="#f6e2bf"/>
   <path d="M80 22 C60 20 48 44 52 74 C60 80 74 66 79 46Z M140 22 C160 20 172 44 168 74 C160 80 146 66 141 46Z" fill="#dcb27a"/>
   <ellipse cx="110" cy="79" rx="24" ry="21" fill="#fff4e0"/>
-  <path d="M105 86 h10 v8 a5 5 0 0 1 -10 0Z" fill="#e58a8a"/>
+  <path id="tongue" d="M105 86 h10 v8 a5 5 0 0 1 -10 0Z" fill="#e58a8a"/>
   <path d="M110 72 V82 M98 82 Q104 90 110 82 Q116 90 122 82" fill="none" stroke="#5a4039" stroke-width="2.2" stroke-linecap="round"/>
   <ellipse cx="110" cy="67" rx="10" ry="7" fill="#5a4039"/>
   <circle cx="94" cy="50" r="5" fill="#2b221d"/><circle cx="126" cy="50" r="5" fill="#2b221d"/>
   <circle cx="92.500" cy="48.500" r="1.500" fill="#fff"/><circle cx="124.500" cy="48.500" r="1.500" fill="#fff"/>
+  </g>
   <path d="M4 112 L16 121 M2 121 L16 122 M5 131 L16 123" stroke="#3f8f7a" stroke-width="3" stroke-linecap="round"/>
   <path d="M18 122 H72" stroke="#4fa58c" stroke-width="15" stroke-linecap="round"/>
   <path d="M20 128 l7 -12 M31 128 l7 -12 M42 128 l7 -12 M53 128 l7 -12" stroke="#a5d8c5" stroke-width="2.5" stroke-linecap="round"/>
   <rect x="62" y="106" width="31" height="30" rx="14" fill="#f6e2bf"/><rect x="128" y="106" width="31" height="30" rx="14" fill="#f6e2bf"/>
   <path d="M73 127 v7 M82 127 v7 M139 127 v7 M148 127 v7" stroke="#cfa673" stroke-width="2" stroke-linecap="round"/>
+  </g>
 </svg>

@@ -46,6 +46,12 @@ source { display: none; }
 
 .open #bird { transform: translate(-18.61%, -21.21%); transition-delay: .35s; }
 
+/* Pets that answer when tapped */
+.pet { display: block; padding: 0; border: 0; background: none; }
+.pet img { display: block; width: 100%; height: auto; }
+.say { position: absolute; z-index: 1; right: 78%; top: 0; padding: .1rem .9rem; border-radius: 1rem; background: var(--ink); color: var(--paper); font-size: 1.3rem; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+.happy .say { opacity: 1; }
+
 /* Note */
 .note { max-width: 39rem; margin: auto; background: var(--card); border: 1px solid var(--line); padding: clamp(2rem, 7vw, 4.5rem); box-shadow: 0 18px 40px -26px #2b221d88; }
 .note p { margin-top: 1.3rem; }
@@ -134,6 +140,8 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .photos .figaro { bottom: calc(100% - 1.4rem); }
 /* Sunshine is a small part of a large drawing, so this lines up the feet with the card. */
 .photos .sunshine { right: 0; top: -5.2rem; bottom: auto; width: 16rem; }
+.photos .pet { pointer-events: auto; }
+.photos .pet img { aspect-ratio: auto; }
 .photos figcaption { margin-top: .8rem; line-height: 1.4; }
 .photos b { display: block; font-weight: 400; font-style: italic; font-size: 1.4rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }

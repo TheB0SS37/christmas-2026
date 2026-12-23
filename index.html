@@ -42,10 +42,13 @@
   <section id="note" hidden>
     <div class="note">
       <!-- Daisy -->
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/daisy.svg#still">
-        <img id="daisy" src="assets/drawings/daisy.svg" width="220" height="140" alt="">
-      </picture>
+      <button class="pet" id="daisy" type="button" data-pet="daisy" aria-label="Pet Daisy">
+        <span class="say" role="status"></span>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/daisy.svg#still">
+          <img src="assets/drawings/daisy.svg" width="220" height="140" alt="">
+        </picture>
+      </button>
       <!-- YOUR NOTE: change these words to sound like you. -->
       <h2 tabindex="-1">Claire,</h2>
       <p>You are so good at finding the perfect thing for everyone else. This one is for you.</p>
@@ -158,10 +161,13 @@
             <figcaption><b>Sunshine</b>Will be checking for snacks.</figcaption>
           </figure>
           <figure>
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/daisy.svg#still">
-              <img class="pal daisy" src="assets/drawings/daisy.svg" width="220" height="140" alt="">
-            </picture>
+            <button class="pet pal" type="button" data-pet="daisy" aria-label="Pet Daisy">
+              <span class="say" role="status"></span>
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/daisy.svg#still">
+                <img src="assets/drawings/daisy.svg" width="220" height="140" alt="">
+              </picture>
+            </button>
             <img src="assets/daisy.webp" width="344" height="368" alt="Daisy, a yellow Lab, standing on the grass by her green rope toy">
             <figcaption><b>Daisy</b>Will be checking for more snacks.</figcaption>
           </figure>
