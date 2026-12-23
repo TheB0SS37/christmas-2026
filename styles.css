@@ -28,13 +28,18 @@ button { font: inherit; cursor: pointer; }
 /* Gift */
 #gift { overflow: hidden; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; background: var(--green); color: var(--paper); padding-block: 2rem; }
 #gift h1 { font-size: clamp(3rem, 11vw, 6rem); font-style: italic; }
-#box { background: none; border: 0; color: inherit; padding: 0; margin-top: 1rem; }
+#box { background: none; border: 0; color: inherit; padding: 0; width: 100%; }
+.gift { --w: min(76vw, 23rem); position: relative; width: var(--w); margin-top: 1rem; }
 #gift :focus-visible { outline-color: var(--paper); }
 picture { display: contents; }
 source { display: none; }
 .layers { display: grid; isolation: isolate; }
 .layers img { grid-area: 1 / 1; position: relative; display: block; width: 100%; height: auto; }
-#box .layers { width: min(76vw, 23rem); margin: auto; }
+/* Sunshine is a small part of a large drawing, so his button covers just him. */
+#bird { position: absolute; left: 75%; top: calc(var(--w) * .078); width: 20.8%; height: calc(var(--w) * .333); }
+#bird img { position: absolute; left: calc(var(--w) * -.75); top: calc(var(--w) * -.078); width: var(--w); max-width: none; pointer-events: none; }
+#bird:disabled { pointer-events: none; }
+#bird .say { right: 100%; top: 36%; background: var(--paper); color: var(--ink); font-size: 1.1rem; }
 #boxText { display: block; margin-top: 1rem; font-size: 1.15rem; }
 #lid, #bow, #slip, #bird { transition: transform .9s cubic-bezier(.3,.8,.3,1), opacity .6s; }
 #bow { transform-origin: 50% 41.8%; }
@@ -44,7 +49,7 @@ source { display: none; }
 .open #lid { transform: translate(9.44%, -23.64%) rotate(13deg); opacity: 0; transition-delay: .5s; }
 .open #slip { transform: translateY(-31.52%); transition-delay: .9s; }
 
-.open #bird { transform: translate(-18.61%, -21.21%); transition-delay: .35s; }
+.open #bird { transform: translate(calc(var(--w) * -.186), calc(var(--w) * -.194)); transition-delay: .35s; }
 
 /* Pets that answer when tapped */
 .pet { display: block; padding: 0; border: 0; background: none; }
@@ -138,8 +143,10 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 /* Each pet's drawing perches on the top edge of their photo card. */
 .photos .pal { position: absolute; right: .8rem; bottom: calc(100% - .8rem); width: 9.5rem; aspect-ratio: auto; pointer-events: none; }
 .photos .figaro { bottom: calc(100% - 1.4rem); }
-/* Sunshine is a small part of a large drawing, so this lines up the feet with the card. */
-.photos .sunshine { right: 0; top: -5.2rem; bottom: auto; width: 16rem; }
+/* As on the gift, the button covers just him, with his feet on the card. */
+.photos .sunshine { right: .6rem; top: -3.9rem; bottom: auto; width: 3.6rem; height: 5.3rem; }
+.photos .sunshine img { position: absolute; right: -.6rem; top: -1.3rem; width: 16rem; max-width: none; pointer-events: none; }
+.photos .sunshine .say { right: 100%; top: .6rem; }
 .photos .pet { pointer-events: auto; }
 .photos .pet img { aspect-ratio: auto; }
 .photos figcaption { margin-top: .8rem; line-height: 1.4; }

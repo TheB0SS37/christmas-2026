@@ -60,6 +60,7 @@ $("box").addEventListener("click", () => {
   if (!$("note").hidden) return goTo("note");
   if ($("gift").classList.contains("open")) return;
   $("gift").classList.add("open");
+  $("bird").disabled = false;
   setTimeout(() => {
     $("note").hidden = $("choose").hidden = false;
     $("box").setAttribute("aria-expanded", "true");
@@ -106,7 +107,8 @@ Route.onTurn(drawPass);
 
 // What each pet says when tapped, in turn.
 const SAYS = {
-  daisy: ["Treat?", "Treat!", "TREAT!!"]
+  daisy: ["Treat?", "Treat!", "TREAT!!"],
+  sunshine: ["Привет!", "♪ ♫", "Fweet!", "Pretty bird!"]
 };
 for (const pet of document.querySelectorAll(".pet")) {
   const name = pet.dataset.pet, img = pet.querySelector("img"), say = pet.querySelector(".say");

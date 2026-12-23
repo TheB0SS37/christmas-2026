@@ -24,19 +24,25 @@
 <main>
   <section id="gift">
     <h1>For Claire</h1>
+    <div class="gift">
     <button id="box" type="button" aria-expanded="false">
       <span class="layers">
         <img id="slip" src="assets/drawings/gift-card.svg" width="360" height="330" alt="">
         <img src="assets/drawings/gift-box.svg" width="360" height="330" alt="">
         <img id="lid" src="assets/drawings/gift-lid.svg" width="360" height="330" alt="">
         <img id="bow" src="assets/drawings/gift-bow.svg" width="360" height="330" alt="">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/sunshine.svg#still">
-          <img id="bird" src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
-        </picture>
       </span>
       <span id="boxText">Untie the ribbon</span>
     </button>
+    <!-- Sunshine can be tapped once the box is open. -->
+    <button class="pet" id="bird" type="button" data-pet="sunshine" aria-label="Pet Sunshine" disabled>
+      <span class="say" role="status"></span>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/sunshine.svg#still">
+        <img src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
+      </picture>
+    </button>
+    </div>
   </section>
 
   <section id="note" hidden>
@@ -153,10 +159,13 @@
         <h3>Waiting to inspect the bags</h3>
         <div class="photos">
           <figure>
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/sunshine.svg#still">
-              <img class="pal sunshine" src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
-            </picture>
+            <button class="pet pal sunshine" type="button" data-pet="sunshine" aria-label="Pet Sunshine">
+              <span class="say" role="status"></span>
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/sunshine.svg#still">
+                <img src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
+              </picture>
+            </button>
             <img src="assets/sunshine.webp" width="476" height="496" alt="Sunshine, a gray cockatiel with a yellow face and orange cheeks">
             <figcaption><b>Sunshine</b>Will be checking for snacks.</figcaption>
           </figure>
