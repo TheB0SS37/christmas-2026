@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="320" height="150" stroke-linecap="round">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="320" height="150" stroke-linecap="round">
   <style>
     #tail { transform-origin: 258px 82px; animation: wag .4s ease-in-out infinite alternate; }
     @keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(14deg); } }
-    @media (prefers-reduced-motion: reduce) { #tail { animation: none; } }
+    svg:target #tail { animation: none; }
   </style>
   <g id="tail">
   <path d="M245 80.2Q255.3 96.4 264 109.5Q267.4 91 255 75.8ZM249.1 82.1Q262.5 93.3 273.6 102.3Q272.5 84.7 257.4 75ZM252.1 82.8Q265.5 96.1 276.7 106.9Q276.2 88.3 261 76.3ZM254.8 83.2Q264.7 97.9 273 109.8Q276.7 92.4 264.8 78.6ZM259.1 86.4Q271.7 95.6 282.1 102.9Q281.3 86.5 267.1 78.9ZM262.8 88.9Q277.7 98.1 290.1 105.4Q286.4 88.1 270 80.6ZM265.7 91.2Q277.4 99 287.1 105.2Q286.8 89.8 273.6 83.5ZM269.8 94.8Q284 101.1 295.7 106.1Q291.5 90.2 276 85.7ZM272.5 97.7Q285.5 105.3 296.2 111.3Q294.2 95.4 279.8 89.5ZM275.9 101.5Q286.9 107.2 296.1 111.7Q295.5 97.2 283 93.2ZM278.6 105.1Q289.1 112.7 297.9 118.7Q299 103.9 286.9 97.8ZM282 109.8Q293.3 117.6 302.7 123.8Q302.9 108.5 290 102.2Z" fill="#e6e5e4"/>

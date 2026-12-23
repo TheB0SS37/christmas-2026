@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140">
   <style>
     #tail { transform-origin: 148px 112px; animation: wag .45s ease-in-out infinite alternate; }
     @keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(14deg); } }
-    @media (prefers-reduced-motion: reduce) { #tail { animation: none; } }
+    svg:target #tail { animation: none; }
   </style>
   <path id="tail" d="M148 112 C184 106 206 78 196 38" fill="none" stroke="#dfba84" stroke-width="13" stroke-linecap="round"/>
   <path d="M44 122 C44 92 80 80 110 80 C150 80 186 90 186 122Z" fill="#eccb98"/>
