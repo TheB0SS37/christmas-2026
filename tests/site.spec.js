@@ -10,7 +10,10 @@ const test = base.extend({
   page: async ({ page }, use) => {
     const problems = [];
     page.on("pageerror", e => problems.push(e.message));
-    page.on("requestfailed", r => problems.push(`missing: ${r.url()}`));
+    page.on("requestfailed", r => {
+      // Refreshing the page interrupts downloads, which isn't a problem.
+      if (!/abort|cancel/i.test(r.failure().errorText)) problems.push(`missing: ${r.url()}`);
+    });
     await page.goto(SITE);
     await use(page);
     expect(problems).toEqual([]);
@@ -45,6 +48,8 @@ test.describe("opening", () => {
     await expect(page.locator("#bird .say")).toHaveText("Привет!");
     await expect(page.locator("#note")).toBeVisible();
     await expect(page.locator("#choose")).toBeVisible();
+    await expect(page.locator("#boxText")).toHaveCSS("opacity", "0");
+    await expect(page.locator(".sign")).toHaveText("All my love, Ian");
   });
 
   test("reduced motion skips the flight", async ({ page }) => {

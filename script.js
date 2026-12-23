@@ -64,7 +64,8 @@ $("box").addEventListener("click", () => {
   setTimeout(() => {
     $("note").hidden = $("choose").hidden = false;
     $("box").setAttribute("aria-expanded", "true");
-    $("boxText").textContent = "Read your note";
+    // Tapping the open box goes back to the note. Its label is only for screen readers.
+    $("box").setAttribute("aria-label", "Read your note");
     goTo("note");
   }, calm ? 0 : 3100);
 });

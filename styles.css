@@ -27,9 +27,10 @@ button { font: inherit; cursor: pointer; }
 
 /* Gift */
 #gift { overflow: hidden; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; background: var(--green); color: var(--paper); padding-block: 2rem; }
-#gift h1 { font-size: clamp(3rem, 11vw, 6rem); font-style: italic; }
 #box { background: none; border: 0; color: inherit; padding: 0; width: 100%; }
 .gift { --w: min(76vw, 23rem); position: relative; width: var(--w); margin-top: 1rem; }
+/* The title is still there for screen readers. */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #gift :focus-visible { outline-color: var(--paper); }
 picture { display: contents; }
 source { display: none; }
@@ -40,7 +41,8 @@ source { display: none; }
 #bird img { position: absolute; left: calc(var(--w) * -.75); top: calc(var(--w) * -.078); width: var(--w); max-width: none; pointer-events: none; }
 #bird:disabled { pointer-events: none; }
 #bird .say { right: 100%; top: 36%; background: var(--paper); color: var(--ink); font-size: 1.1rem; }
-#boxText { display: block; margin-top: 1rem; font-size: 1.15rem; }
+#boxText { display: block; margin-top: 1rem; font-size: 1.15rem; transition: opacity .4s; }
+.open #boxText { opacity: 0; }
 #lid, #bow, #slip { transition: transform .9s cubic-bezier(.3,.8,.3,1), opacity .6s; }
 /* The left half of the bow is drawn, and the right half is the same drawing mirrored. */
 #bow img { --side: 1; transform-origin: 50% 32.7%; transform: scaleX(var(--side)); }
@@ -55,10 +57,15 @@ source { display: none; }
   .open #bow .tail { animation: slip 1.1s linear both; }
   .open #bow .right { animation-delay: .09s; }
   .open #bow .knot { animation: unknot 1.05s linear both; }
+  /* The tag sways on its string, then falls with the ribbon. */
+  #tag { transform-origin: 50% 33%; animation: sway 4.5s ease-in-out infinite alternate; }
+  .open #tag { animation: sway 4.5s ease-in-out infinite alternate, drop .6s .55s ease-in both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .open #bow { opacity: 0; }
+  .open #bow, .open #tag { opacity: 0; }
 }
+@keyframes sway { from { rotate: -1.5deg; } to { rotate: 2.5deg; } }
+@keyframes drop { 55% { opacity: 1; } 100% { transform: translate(6%, 46%) rotate(28deg); opacity: 0; } }
 @keyframes unloop {
   15% { transform: scaleX(var(--side)) scale(1.05, .96); }
   90% { transform: scaleX(var(--side)) rotate(-14deg) scale(.14, .3); opacity: 1; }
