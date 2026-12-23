@@ -15,9 +15,6 @@ const BREAKS = [
 
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const KEY = "for-claire-picks";
-let saved = [];
-try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
 
 function addTags(items, parent) {
   for (const [title, text] of items) {
@@ -29,7 +26,6 @@ function addTags(items, parent) {
     label.className = "tag";
     input.type = "checkbox";
     input.value = title;
-    input.checked = saved.includes(title);
     name.textContent = title;
     desc.textContent = text;
     body.append(name, desc);
@@ -66,10 +62,9 @@ $("box").addEventListener("click", () => {
   }, calm ? 0 : 2800);
 });
 
-document.querySelector("form").addEventListener("change", () => {
-  try { localStorage.setItem(KEY, JSON.stringify(picks())); } catch {}
-  drawPass();
-});
+document.querySelector("form").addEventListener("change", drawPass);
+// Start fresh if the browser brings back a kept copy of the page (Back button).
+addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 document.querySelector("form").addEventListener("submit", e => {
   e.preventDefault();
   drawPass();
