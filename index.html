@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f3d33">
+<title>For Claire</title>
+<style>
+  :root {
+    --paper: #f7f0e3;
+    --card: #fffaf0;
+    --ink: #2b221d;
+    --soft: #6a5a4e;
+    --green: #1f3d33;
+    --ribbon: #8c2332;
+    --line: #d9cbb3;
+    --serif: "Hoefler Text", Baskerville, "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.15rem/1.65 var(--serif); }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font-weight: 400; line-height: 1.1; text-wrap: balance; }
+  h2 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
+  h2:focus { outline: none; }
+  section { padding: clamp(4rem, 11vw, 8rem) 1.5rem; }
+  .wrap { max-width: 62rem; margin: auto; }
+  .lead { color: var(--soft); max-width: 36rem; margin-top: 1rem; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ribbon); outline-offset: 4px; }
+  .btn { background: var(--ribbon); color: #fffaf0; border: 1px solid var(--ribbon); padding: .8rem 1.7rem; border-radius: 2px; }
+  .btn:hover { background: #6f1926; }
+  .btn.plain { background: transparent; color: var(--ribbon); }
+  .btn.plain:hover { background: #8c233214; }
+
+  /* Gift */
+  #gift { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; background: var(--green); color: var(--paper); padding-block: 2rem; }
+  #gift h1 { font-size: clamp(3rem, 11vw, 6rem); font-style: italic; }
+  #box { background: none; border: 0; color: inherit; padding: 0; margin-top: 1rem; }
+  #gift :focus-visible { outline-color: var(--paper); }
+  #box svg { display: block; width: min(76vw, 23rem); height: auto; overflow: visible; }
+  #box span { display: block; margin-top: 1rem; font-size: 1.15rem; }
+  #lid, #bow, #slip, #bird { transform-box: fill-box; transition: transform .9s cubic-bezier(.3,.8,.3,1), opacity .6s; }
+  #bow { transform-origin: 50% 65%; }
+  #lid { transform-origin: 100% 100%; }
+  #box:hover #bow { transform: scale(1.06); }
+  .open #bow, .open #box:hover #bow { transform: scale(.1, .4); opacity: 0; }
+  .open #lid { transform: translate(34px, -78px) rotate(13deg); opacity: 0; transition-delay: .5s; }
+  .open #slip { transform: translateY(-104px); transition-delay: .9s; }
+
+  .open #bird { transform: translate(-67px, -70px); transition-delay: .35s; }
+
+  /* Note */
+  .note { max-width: 39rem; margin: auto; background: var(--card); border: 1px solid var(--line); padding: clamp(2rem, 7vw, 4.5rem); box-shadow: 0 18px 40px -26px #2b221d88; }
+  .note p { margin-top: 1.3rem; }
+  .note .sign { font-style: italic; font-size: 1.4rem; }
+
+  /* Choices */
+  #choose { background: #efe5d3; }
+  fieldset { border: 0; padding: 0; margin: 3rem 0 0; min-width: 0; }
+  legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
+  .tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.2rem; }
+  .tag { position: relative; display: block; cursor: pointer; }
+  .tag input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .tag > span { display: block; height: 100%; background: var(--card); border: 1px solid var(--line); padding: 1.4rem 1.4rem 1.5rem 3.4rem; border-radius: 3px; transition: background .25s, color .25s, transform .25s; }
+  .tag > span::before { content: ""; position: absolute; left: 1.25rem; top: 1.75rem; width: 1rem; height: 1rem; border-radius: 50%; background: #efe5d3; border: 2px solid var(--ribbon); }
+  .tag b { display: block; font-weight: 400; font-size: 1.35rem; line-height: 1.25; }
+  .tag small { display: block; font-size: 1rem; line-height: 1.45; color: var(--soft); margin-top: .4rem; }
+  .tag:hover > span { transform: translateY(-2px); }
+  .tag input:checked + span { background: var(--green); color: var(--paper); border-color: var(--green); }
+  .tag input:checked + span small { color: #d5dfd3; }
+  .tag input:checked + span::before { background: var(--ribbon); border-color: var(--paper); }
+  .tag input:focus-visible + span { outline: 3px solid var(--ribbon); outline-offset: 4px; }
+  #make { margin-top: 2.5rem; }
+
+  /* Pass */
+  .pass { display: grid; grid-template-columns: 1fr 15rem; background: var(--green); color: var(--paper); border-radius: 4px; }
+  #hyrax { display: block; position: relative; width: 12rem; margin: -4rem 1.2rem 0 auto; padding: 0; border: 0; background: none; }
+  #hyrax svg { display: block; width: 100%; height: auto; }
+  #hyrax span { position: absolute; right: 78%; top: 0; padding: .1rem .9rem; border-radius: 1rem; background: var(--ink); color: var(--paper); font-size: 1.3rem; opacity: 0; transition: opacity .15s; }
+  #hyrax .yell { display: none; }
+  #hyrax.loud span { opacity: 1; }
+  #hyrax.loud .yell { display: block; }
+  #hyrax.loud .calm { display: none; }
+  .main { padding: clamp(1.7rem, 5vw, 3.2rem); }
+  .main h3 { font-weight: 400; font-style: italic; font-size: clamp(2.6rem, 9vw, 4.8rem); line-height: 1; }
+  .main p { margin-top: 1rem; max-width: 29rem; }
+  .main ul { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid #f7f0e344; }
+  .main li { padding: .5rem 0; border-bottom: 1px solid #f7f0e344; }
+  .stub { background: var(--ribbon); border-left: 2px dashed var(--paper); padding: 2rem 1.6rem; border-radius: 0 4px 4px 0; }
+  .stub dt { font-size: .98rem; opacity: .85; }
+  .stub dd { margin: 0 0 1.1rem; font-size: 1.25rem; line-height: 1.3; }
+  .stub dl { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+  #status { min-height: 1.7em; margin-top: .8rem; color: var(--soft); }
+
+  @media (max-width: 42rem) {
+    .pass { grid-template-columns: 1fr; }
+    #hyrax { margin-top: 1.5rem; }
+    .stub { border-left: 0; border-top: 2px dashed var(--paper); border-radius: 0 0 4px 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { transition: none !important; }
+  }
+  @media print {
+    #gift, #note, #choose, .actions, #status, #pass .lead { display: none !important; }
+    body { background: #fff; }
+    #pass { padding: 0; }
+    .pass { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section id="gift">
+    <h1>For Claire</h1>
+    <button id="box" type="button" aria-expanded="false">
+      <svg viewBox="0 0 360 330" aria-hidden="true">
+        <g id="slip">
+          <rect x="92" y="150" width="176" height="130" fill="#fffaf0"/>
+          <text x="180" y="198" text-anchor="middle" font-size="25" font-style="italic" fill="#8c2332">Get your coat</text>
+        </g>
+        <rect x="60" y="150" width="240" height="160" fill="#f1e4cb"/>
+        <rect x="166" y="150" width="28" height="160" fill="#8c2332"/>
+        <g id="lid">
+          <rect x="48" y="116" width="264" height="42" fill="#fff6e4"/>
+          <rect x="48" y="154" width="264" height="4" fill="#d9c7a5"/>
+          <rect x="166" y="116" width="28" height="42" fill="#a12c3d"/>
+        </g>
+        <g id="bow">
+          <path d="M176 112 C150 126 142 146 126 172 L144 168 L152 182 C164 156 174 138 182 116Z" fill="#7a1c2a"/>
+          <path d="M184 112 C210 126 218 146 234 172 L216 168 L208 182 C196 156 186 138 178 116Z" fill="#7a1c2a"/>
+          <path d="M180 108 C150 50 86 38 82 78 C80 116 142 122 180 108Z" fill="#a12c3d"/>
+          <path d="M180 108 C210 50 274 38 278 78 C280 116 218 122 180 108Z" fill="#a12c3d"/>
+          <path d="M172 105 C146 74 106 64 103 82 C102 101 142 110 172 105Z" fill="#6b1724"/>
+          <path d="M188 105 C214 74 254 64 257 82 C258 101 218 110 188 105Z" fill="#6b1724"/>
+          <rect x="165" y="92" width="30" height="29" rx="8" fill="#b63a4b"/>
+        </g>
+        <!-- Sunshine -->
+        <g transform="translate(303 116)"><g id="bird">
+          <path d="M4 -20 L34 24 L25 27 L-4 -8Z" fill="#e2b13c"/>
+          <path d="M-8 -52 C-6 -66 2 -74 13 -78 C8 -70 9 -66 14 -66 C8 -62 6 -56 4 -48Z" fill="#f2c94c"/>
+          <path d="M-18 -42 C-18 -58 6 -60 8 -42 C10 -34 18 -28 16 -14 C14 0 -10 4 -16 -10 C-20 -22 -14 -30 -18 -42Z" fill="#fbe48f"/>
+          <path d="M0 -30 C14 -30 20 -16 20 0 C6 -2 -4 -14 0 -30Z" fill="#f2c94c"/>
+          <path d="M-17 -45 C-25 -44 -25 -36 -20 -33 C-19 -37 -17 -38 -15 -38Z" fill="#c9a58c"/>
+          <circle cx="-9" cy="-46" r="2.4" fill="#2b221d"/>
+          <circle cx="-3" cy="-38" r="4.6" fill="#e8793a"/>
+          <path d="M-7 -2 v4 M1 -2 v4" stroke="#b98a70" stroke-width="3" stroke-linecap="round"/>
+        </g></g>
+      </svg>
+      <span id="boxText">Untie the ribbon</span>
+    </button>
+  </section>
+
+  <section id="note" hidden>
+    <div class="note">
+      <!-- YOUR NOTE: change these words to sound like you. -->
+      <h2 tabindex="-1">Claire,</h2>
+      <p>You are so good at finding the perfect thing for everyone else. This one is for you.</p>
+      <p>I'm taking you on a shopping spree. We'll start on Beacon Street in Boston and wander wherever you like. You choose, I carry the bags, and it's all my treat.</p>
+      <p>There's only one rule: nothing practical, unless you really love it.</p>
+      <p>Sunshine has looked over the plan and approves. I also asked the hyraxes. They screamed, so I'm taking that as a yes.</p>
+      <p class="sign">All my love</p>
+    </div>
+  </section>
+
+  <section id="choose" hidden>
+    <form class="wrap">
+      <h2>What are we looking for?</h2>
+      <p class="lead">Pick as many as you like. Or pick nothing, and we'll see where the day goes.</p>
+      <fieldset>
+        <legend>For you</legend>
+        <div class="tags" id="finds"></div>
+      </fieldset>
+      <fieldset>
+        <legend>And when our feet hurt</legend>
+        <div class="tags" id="breaks"></div>
+      </fieldset>
+      <button class="btn" id="make" type="submit">Make my pass</button>
+    </form>
+  </section>
+
+  <section id="pass" hidden>
+    <div class="wrap">
+      <h2 tabindex="-1">It's official</h2>
+      <p class="lead">Send me your pass and pick a day. I'll keep it free.</p>
+      <button id="hyrax" type="button" aria-label="Poke the hyrax">
+        <span id="yell" role="status"></span>
+        <svg viewBox="0 0 200 104" aria-hidden="true">
+          <path d="M58 104 C48 48 88 16 130 20 C174 24 188 64 184 104Z" fill="#8a6a4c"/>
+          <ellipse cx="88" cy="17" rx="11" ry="12" fill="#75573d"/>
+          <ellipse cx="87" cy="19" rx="6" ry="7" fill="#c49a7c"/>
+          <path d="M36 57 L4 50 M36 60 L1 60.5 M36 63 L5 71" stroke="#5b4433" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M26 58 C24 42 42 20 70 16 C98 14 110 32 108 54 C106 74 86 82 62 79 C42 80 28 72 26 58Z" fill="#a07d5b"/>
+          <path d="M50 34 Q60 25 72 32" fill="none" stroke="#dcc3a0" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="62" cy="42" r="6" fill="#2b221d"/><circle cx="60" cy="40" r="1.8" fill="#fff"/>
+          <ellipse cx="31" cy="52" rx="6" ry="5" fill="#3b2a21"/>
+          <path d="M50 56 L82 50 M50 59 L85 60 M51 62 L81 70" stroke="#3b2a21" stroke-width="1.2" stroke-linecap="round"/>
+          <g class="calm" stroke="#3b2a21" stroke-linecap="round" stroke-linejoin="round"><path d="M37 66 L40 77 L43 67Z M46 67 L49 78 L52 67Z" fill="#fffaf0" stroke-width="1"/><path d="M33 65 Q46 71 58 65" fill="none" stroke-width="2.5"/></g>
+          <g class="yell"><ellipse cx="45" cy="70" rx="12" ry="13" fill="#4a1520"/><path d="M37 60 l3.5 12 l3.5 -13Z M46 58 l3.5 13 l3.5 -12Z" fill="#fffaf0"/></g>
+          <ellipse cx="76" cy="100" rx="14" ry="6" fill="#75573d"/>
+          <path d="M126 58 C126 38 154 38 154 58" fill="none" stroke="#8c2332" stroke-width="3"/>
+          <path d="M116 56 H164 L168 104 H112Z" fill="#f2c94c"/>
+          <path d="M116 56 H164 L165 64 H115Z" fill="#e2b13c"/>
+        </svg>
+      </button>
+      <div class="pass">
+        <div class="main">
+          <h3>Claire</h3>
+          <p>is entitled to one shopping spree, all for herself, with me beside her.</p>
+          <ul id="list"></ul>
+        </div>
+        <div class="stub">
+          <dl>
+            <dt>Starting on</dt><dd>Beacon Street, Boston</dd>
+            <dt>Then</dt><dd>Charles Street, the Public Garden, Newbury Street</dd>
+            <dt>Paid for by</dt><dd>Me</dd>
+            <dt>Bags carried by</dt><dd>Me and one hyrax</dd>
+            <dt>Approved by</dt><dd>Sunshine</dd>
+            <dt>Date</dt><dd>You choose</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="send" type="button">Send my pass</button>
+        <button class="btn plain" id="print" type="button">Print it</button>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+</main>
+<noscript><p style="padding:2rem;text-align:center">Please turn on JavaScript to open your present.</p></noscript>
+
+<script>
+  // Edit the choices here: [title, description]
+  const FINDS = [
+    ["Something to wear", "Try on everything. I'll hold the coats."],
+    ["Something that sparkles", "Small box, big smile."],
+    ["Something for home", "A lovely old thing with a story."],
+    ["A very good book", "Or three. I said I'd carry them."],
+    ["A treat for Sunshine", "All bags will be inspected when we get home."],
+    ["Something hyrax-shaped", "Does it exist? We'll check every shop."]
+  ];
+  const BREAKS = [
+    ["Hot chocolate", "The thick kind, by a window."],
+    ["A long lunch", "Bags get their own chair."],
+    ["Cake", "One slice each. No sharing required."]
+  ];
+
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const KEY = "for-claire-picks";
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+
+  function addTags(items, parent) {
+    for (const [title, text] of items) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      const body = document.createElement("span");
+      const name = document.createElement("b");
+      const desc = document.createElement("small");
+      label.className = "tag";
+      input.type = "checkbox";
+      input.value = title;
+      input.checked = saved.includes(title);
+      name.textContent = title;
+      desc.textContent = text;
+      body.append(name, desc);
+      label.append(input, body);
+      parent.append(label);
+    }
+  }
+  addTags(FINDS, $("finds"));
+  addTags(BREAKS, $("breaks"));
+
+  const picks = () => [...document.querySelectorAll(".tag input:checked")].map(i => i.value);
+  function goTo(id) {
+    $(id).scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+    $(id).querySelector("h2").focus({ preventScroll: true });
+  }
+  function drawPass() {
+    const chosen = picks();
+    $("list").replaceChildren(...(chosen.length ? chosen : ["Whatever catches her eye"]).map(text => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }));
+  }
+
+  $("box").addEventListener("click", () => {
+    if (!$("note").hidden) return goTo("note");
+    if ($("gift").classList.contains("open")) return;
+    $("gift").classList.add("open");
+    setTimeout(() => {
+      $("note").hidden = $("choose").hidden = false;
+      $("box").setAttribute("aria-expanded", "true");
+      $("boxText").textContent = "Read your note";
+      goTo("note");
+    }, calm ? 0 : 2800);
+  });
+
+  document.querySelector("form").addEventListener("change", () => {
+    try { localStorage.setItem(KEY, JSON.stringify(picks())); } catch {}
+    drawPass();
+  });
+  document.querySelector("form").addEventListener("submit", e => {
+    e.preventDefault();
+    drawPass();
+    $("pass").hidden = false;
+    goTo("pass");
+  });
+
+  $("send").addEventListener("click", async () => {
+    const chosen = picks();
+    const text = "I'm claiming my Beacon Street shopping spree! On my list: " +
+      (chosen.length ? chosen.join(", ") : "whatever catches my eye") + ". How about this day: ";
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; }
+      catch (err) { if (err.name === "AbortError") return; }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      $("status").textContent = "Copied. Paste it into a message to me.";
+    } catch {
+      $("status").textContent = text;
+    }
+  });
+  let hush;
+  $("hyrax").addEventListener("click", () => {
+    clearTimeout(hush);
+    $("yell").textContent = "AWAWA!";
+    $("hyrax").classList.add("loud");
+    hush = setTimeout(() => {
+      $("hyrax").classList.remove("loud");
+      $("yell").textContent = "";
+    }, 1500);
+  });
+  $("print").addEventListener("click", () => print());
+</script>
+</body>
+</html>
