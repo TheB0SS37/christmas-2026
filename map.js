@@ -127,7 +127,7 @@ const Route = (() => {
   const START = {
     key: "start", title: "Where we start", w: 0, dot: C.bridgeMIT, spot: C.bridgeMIT,
     place: { name: "MIT", address: "The Cambridge end of the Mass Ave bridge", about: "I'll meet you here.", map: "Harvard Bridge, Cambridge, MA" },
-    get dog() { return tall.matches ? [-1678, -535] : [-1330, -900]; }
+    get dog() { return tall.matches ? [-1829, -918] : [-1330, -900]; }
   };
   // Always on the walk, whichever shops she picks.
   const GARDEN = {
@@ -263,8 +263,9 @@ const Route = (() => {
   }
 
   const at = p => {
-    const { w, h } = view(), [x, y] = put(p);
-    return { left: Math.max(9, Math.min(91, x / w * 100)) + "%", top: y / h * 100 + "%" };
+    // Keep all of him on the map. He's wider next to the small map.
+    const { w, h } = view(), [x, y] = put(p), edge = tall.matches ? 9 : 5;
+    return { left: Math.max(edge, Math.min(100 - edge, x / w * 100)) + "%", top: y / h * 100 + "%" };
   };
   // The dachsund follows the streets to the next stop.
   function moveDog(spot, w) {
@@ -275,7 +276,8 @@ const Route = (() => {
         const [a, b] = [Math.min(dogAt.w, w), Math.max(dogAt.w, w)];
         let s = 0;
         const turns = walk.line.map((p, i) => ({ p, s: i ? s += gap(walk.line[i - 1], p) : 0 })).filter(o => o.s > a && o.s < b).map(o => o.p);
-        pts.push(...(w < dogAt.w ? turns.reverse() : turns));
+        // He waits beside the route, so he steps onto it first and off it at the end.
+        pts.push(pointAt(walk.line, dogAt.w), ...(w < dogAt.w ? turns.reverse() : turns), pointAt(walk.line, w));
       }
       const trip = [dogAt.spot, ...pts, spot];
       const legs = trip.slice(1).map((p, i) => gap(trip[i], p)), far = legs.reduce((x, y) => x + y, 0);
