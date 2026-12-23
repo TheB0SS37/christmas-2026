@@ -102,16 +102,19 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 .tripBody { position: relative; }
 .map { position: relative; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 #streets { display: block; width: 100%; height: auto; font-family: var(--serif); fill: var(--ink); }
-.walk { fill: none; stroke: var(--ribbon); stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; stroke-linejoin: round; }
+.walk, .walked, .wayHome { fill: none; stroke: var(--ribbon); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.walk { stroke-dasharray: 5 7; }
+.walked { stroke-width: 5; }
+.wayHome { stroke: var(--green); stroke-width: 2.5; stroke-dasharray: 0 7; }
 .pin { position: absolute; width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; padding: 0; border: 2px solid var(--card); border-radius: 50%; background: var(--ribbon); color: var(--card); font-size: 1.1rem; line-height: 1; box-shadow: 0 3px 8px -2px #2b221d99; transition: transform .2s, background .2s; }
 .pin::after { content: ""; position: absolute; inset: -.3rem; border-radius: 50%; }
 .pin:hover { transform: scale(1.1); }
 .pin[aria-current] { background: var(--green); transform: scale(1.22); z-index: 1; }
-#walker { position: absolute; width: 5.2rem; height: auto; transform: translate(-50%, -50%); pointer-events: none; transition: left 1.1s ease-in-out, top 1.1s ease-in-out; }
+#walker { position: absolute; width: 5.2rem; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
 .stop { position: absolute; left: 13%; top: 25%; width: 29rem; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1.2rem 1.1rem; box-shadow: 0 14px 30px -20px #2b221d; }
 .stop h4 { margin: 0; font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
 #stopKind { font-size: 1rem; line-height: 1.4; color: var(--ribbon); }
-#stopText { font-size: 1.05rem; line-height: 1.4; color: var(--soft); margin-top: .2rem; }
+#stopText, #stopWalk { font-size: 1.05rem; line-height: 1.4; color: var(--soft); margin-top: .2rem; }
 #stopTools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin-top: .8rem; }
 #stopTools .btn { padding: .45rem .9rem; font-size: 1.05rem; }
 #stopTools a { color: var(--ribbon); font-size: 1.05rem; padding: .45rem 0; }

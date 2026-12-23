@@ -114,7 +114,24 @@ const Route = (() => {
 
   const swaps = {};
   const placeFor = title => PLACES[title]?.[swaps[title] || 0];
-  let stops = [], current = null;
+  let stops = [], current = null, walk = [], dogAt = null;
+
+  // The simplest walk from the bridge that passes every stop without doubling back.
+  function findWalk() {
+    const last = line => Math.max(...stops.filter(o => o.line === line).map(o => o.s));
+    const onNewbury = stops.some(o => !o.onCharles), onCharles = stops.some(o => o.onCharles);
+    const bridge = [C.bridgeMIT, C.beaconMass];
+    const upCharles = onCharles ? upTo(charles, last(charles)) : [charles[0]];
+    if (onCharles && !onNewbury) return { line: [...bridge, C.beaconArlington, ...upCharles], via: "Beacon Street and Charles Street" };
+    if (onNewbury && !onCharles) {
+      const first = Math.min(...stops.map(o => o.s));
+      return { line: [...bridge, C.newburyMass, pointAt(newbury, first)], via: "Newbury Street" };
+    }
+    return {
+      line: [...bridge, C.newburyMass, C.newburyArlington, ...[...garden].reverse(), ...upCharles],
+      via: "Newbury Street, the Public Garden, Charles Street, then home along Beacon Street", loop: true
+    };
+  }
 
   // Put the stops in walking order, then nudge pins apart so none overlap.
   function plan(titles) {
@@ -126,7 +143,7 @@ const Route = (() => {
     });
     const min = 42 / view().k;
     const result = [];
-    for (const side of [true, false]) {
+    for (const side of [false, true]) {
       const group = all.filter(o => o.onCharles === side).sort((a, b) => a.s - b.s);
       const line = side ? charles : newbury, out = 32 / view().k;
       const zigzag = (group.length - 1) * min > (side ? 445 : 1150);
@@ -143,7 +160,7 @@ const Route = (() => {
           o.dog = side ? [o.dot[0] + out * 1.5, o.dot[1]] : [o.dot[0], o.dot[1] + out * 1.5];
         });
       }
-      result.push(...group);
+      result.push(...(side ? group : group.reverse()));
     }
     return result;
   }
@@ -180,9 +197,13 @@ const Route = (() => {
     const common = [C.beaconCharles, C.beaconPark, C.tremontPark, C.boylstonTremont, C.boylstonCharles];
     const [gx, gy] = mid(park), [cx, cy] = put([215, 190]);
 
-    const far = line => Math.max(0, ...stops.filter(o => o.line === line).map(o => o.s));
-    const up = far(charles) ? upTo(charles, far(charles)) : [charles[0]];
-    const walk = [[C.bridgeMIT, C.beaconMass, C.beaconArlington, ...up], [charles[0], ...garden, ...upTo(newbury, far(newbury) || 160)]];
+    // Little arrows showing which way we're walking.
+    const total = walk.line.slice(1).reduce((sum, p, i) => sum + gap(walk.line[i], p), 0);
+    const step = tall.matches ? 420 : 300, arrows = [];
+    for (let s = step * .8; s < total - 60; s += step) {
+      const [x, y] = put(pointAt(walk.line, s)), [ax, ay] = put(pointAt(walk.line, s + 5));
+      arrows.push(`<path d="M-5 -6L6 0L-5 6Z" transform="translate(${x} ${y}) rotate(${Math.atan2(ay - y, ax - x) * 180 / Math.PI})"/>`);
+    }
 
     $("streets").setAttribute("viewBox", `0 0 ${w} ${h}`);
     $("streets").innerHTML = `
@@ -195,10 +216,12 @@ const Route = (() => {
         <path d="${main.map(path).join("")}" stroke-width="11"/>
       </g>
       <ellipse cx="${pond[0]}" cy="${pond[1]}" rx="${tall.matches ? 14 : 11}" ry="${tall.matches ? 6 : 22}" fill="#b7d0d2"/>
-      <path class="walk" d="${walk.map(path).join("")}"/>
+      ${walk.loop ? `<path class="wayHome" d="${path([C.beaconCharles, C.beaconArlington, C.beaconMass])}"/>` : ""}
+      <path class="walk" d="${path(walk.line)}"/><path class="walked" id="walked"/>
+      <g fill="#8c2332" stroke="#fbf5e8" stroke-width="1.2">${arrows.join("")}</g>
       ${stops.map(o => `<path d="${path([o.dot, o.spot])}" stroke="#8c2332" stroke-width="1.5"/><circle cx="${put(o.dot)[0]}" cy="${put(o.dot)[1]}" r="4" fill="#8c2332"/>`).join("")}
       <circle cx="${start[0]}" cy="${start[1]}" r="6" fill="#1f3d33" stroke="#fffaf0" stroke-width="2"/>
-      ${label("Beacon Street", C.beaconMass, C.beaconArlington, .5, tall.matches ? 17 : -10, street)}
+      ${label(walk.loop ? "Beacon Street, our way home" : "Beacon Street", C.beaconMass, C.beaconArlington, .5, tall.matches ? 17 : -10, street)}
       ${label("Newbury Street", C.newburyMass, C.newburyArlington, .5, tall.matches ? -11 : 22, street)}
       ${label("Charles Street", C.boylstonCharles, C.beaconCharles, .5, tall.matches ? -8 : -12, street)}
       ${label("Mass Ave Bridge", C.beaconMass, C.bridgeMIT, .56, -10, 13)}
@@ -219,11 +242,31 @@ const Route = (() => {
       <text x="${start[0] + (tall.matches ? 0 : -12)}" y="${start[1] + (tall.matches ? 21 : 5)}" text-anchor="${tall.matches ? "middle" : "end"}" font-size="14">Start</text>`;
   }
 
-  const place = (el, p) => {
+  const at = p => {
     const { w, h } = view(), [x, y] = put(p);
-    el.style.left = Math.max(9, Math.min(91, x / w * 100)) + "%";
-    el.style.top = y / h * 100 + "%";
+    return { left: Math.max(9, Math.min(91, x / w * 100)) + "%", top: y / h * 100 + "%" };
   };
+  // The dachsund follows the streets to the next stop.
+  function moveDog(spot, w) {
+    const dog = $("walker"), to = at(spot);
+    if (dogAt && !calm && dog.offsetParent) {
+      const pts = [];
+      if (dogAt.walk === walk && w !== undefined && dogAt.w !== undefined) {
+        const [a, b] = [Math.min(dogAt.w, w), Math.max(dogAt.w, w)];
+        let s = 0;
+        const turns = walk.line.map((p, i) => ({ p, s: i ? s += gap(walk.line[i - 1], p) : 0 })).filter(o => o.s > a && o.s < b).map(o => o.p);
+        pts.push(...(w < dogAt.w ? turns.reverse() : turns));
+      }
+      const trip = [dogAt.spot, ...pts, spot];
+      const legs = trip.slice(1).map((p, i) => gap(trip[i], p)), far = legs.reduce((x, y) => x + y, 0);
+      let done = 0;
+      const frames = trip.map((p, i) => ({ ...at(p), offset: far ? Math.min(1, (i ? done += legs[i - 1] : 0) / far) : i / (trip.length - 1) }));
+      dog.getAnimations().forEach(a => a.cancel());
+      dog.animate(frames, { duration: Math.min(2600, 500 + far * 1.4), easing: "ease-in-out" });
+    }
+    Object.assign(dog.style, to);
+    dogAt = { spot, w, walk };
+  }
 
   function show(title) {
     current = stops.find(o => o.title === title) || stops[0] || null;
@@ -232,10 +275,12 @@ const Route = (() => {
       if (n === i) pin.setAttribute("aria-current", "true"); else pin.removeAttribute("aria-current");
     });
     $("stopTools").hidden = !current;
-    place($("walker"), current ? current.dog : tall.matches ? [240, -330] : [-1330, -900]);
+    moveDog(current ? current.dog : tall.matches ? [240, -330] : [-1330, -900], current?.w);
+    $("walked").setAttribute("d", current ? path(upTo(walk.line, current.w)) : "");
     if (!current) {
       $("stopKind").textContent = "Our walk";
       $("stopName").textContent = "No plans, just wandering";
+      $("stopWalk").textContent = "";
       $("stopText").textContent = "Pick a few things above and they'll show up here.";
       return;
     }
@@ -243,6 +288,9 @@ const Route = (() => {
     $("stopKind").textContent = `Stop ${i + 1} of ${stops.length}: ${current.title}`;
     $("stopName").textContent = name;
     $("stopText").textContent = `${address}. ${about}`;
+    const before = stops[i - 1], minutes = Math.round((current.w - (before?.w || 0)) / 75);
+    $("stopWalk").textContent = minutes < 2 ? `Just steps from ${before ? before.place.name : "the start"}.`
+      : `About ${minutes} minutes' walk from ${before ? before.place.name : "MIT"}.`;
     $("stopNext").hidden = stops.length < 2;
     $("stopNext").textContent = i === stops.length - 1 ? "Back to the first" : "Next stop";
     $("stopLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${name}, ${address}, Boston, MA`);
@@ -250,6 +298,9 @@ const Route = (() => {
 
   function draw(titles) {
     stops = plan(titles);
+    walk = findWalk();
+    stops.forEach(o => { o.w = along(walk.line, o.dot); });
+    $("via").textContent = walk.via;
     drawStreets();
     $("pins").replaceChildren(...stops.map((o, i) => {
       const pin = document.createElement("button");

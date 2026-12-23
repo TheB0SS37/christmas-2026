@@ -34,7 +34,7 @@
       <!-- YOUR NOTE: change these words to sound like you. -->
       <h2 tabindex="-1">Claire,</h2>
       <p>You are so good at finding the perfect thing for everyone else. This one is for you.</p>
-      <p>I'm taking you on a shopping spree. We'll start at MIT, walk over the Mass Ave bridge to Beacon Street, and wander wherever you like. You choose, I carry the bags, and it's all my treat.</p>
+      <p>I'm taking you on a shopping spree. We'll start at MIT, walk over the Mass Ave bridge, and wander from Newbury Street to Beacon Street, wherever you like. You choose, I carry the bags, and it's all my treat.</p>
       <p>There's only one rule: nothing practical, unless you really love it.</p>
       <p>Sunshine has looked over the plan and approves. I also asked the hyraxes. They screamed, so I'm taking that as a yes. Daisy just heard the word "treat" and is ready to go.</p>
       <p class="sign">All my love</p>
@@ -89,7 +89,7 @@
         <div class="stub">
           <dl>
             <dt>Starting at</dt><dd>MIT, by the Mass Ave bridge</dd>
-            <dt>Then</dt><dd>Beacon Street, Charles Street, the Public Garden, Newbury Street</dd>
+            <dt>Then</dt><dd id="via"></dd>
             <dt>Paid for by</dt><dd>Me</dd>
             <dt>Bags carried by</dt><dd>Me and one hyrax</dd>
             <dt>Approved by</dt><dd>Sunshine and Daisy</dd>
@@ -107,7 +107,7 @@
         <h3>Where we're going</h3>
         <div class="tripBody">
           <div class="map">
-            <svg id="streets" role="img" aria-label="Map of our walk from MIT, over the Mass Ave bridge, along Beacon Street, up Charles Street, through the Public Garden and along Newbury Street"></svg>
+            <svg id="streets" role="img" aria-label="Map of our walk from MIT, over the Mass Ave bridge and through Boston to each stop"></svg>
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/dachsund.svg#still">
               <img id="walker" src="assets/drawings/dachsund.svg" width="320" height="150" alt="">
@@ -119,6 +119,7 @@
               <p id="stopKind"></p>
               <h4 id="stopName"></h4>
               <p id="stopText"></p>
+              <p id="stopWalk"></p>
             </div>
             <div id="stopTools">
               <button class="btn" id="stopNext" type="button">Next stop</button>
