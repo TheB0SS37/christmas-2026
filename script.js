@@ -60,7 +60,7 @@ $("box").addEventListener("click", () => {
   if (!$("note").hidden) return goTo("note");
   if ($("gift").classList.contains("open")) return;
   $("gift").classList.add("open");
-  $("bird").disabled = false;
+  flyBird();
   setTimeout(() => {
     $("note").hidden = $("choose").hidden = false;
     $("box").setAttribute("aria-expanded", "true");
@@ -68,6 +68,38 @@ $("box").addEventListener("click", () => {
     goTo("note");
   }, calm ? 0 : 2800);
 });
+
+// Untying the ribbon startles Sunshine: he flutters up and out in a loose oval, then settles on the card.
+// Distances are in box widths. He ends where .open #bird puts him.
+function flightFrames() {
+  const count = 48, land = [-.186, -.194], ease = t => t * t * (3 - 2 * t);
+  const between = (t, a, b) => ease(Math.max(0, Math.min(1, (t - a) / (b - a))));
+  // A little chance, so no two flights are quite the same.
+  const size = .93 + Math.random() * .14, sway = Math.random() * 6, flutter = Math.random() * 6;
+  return Array.from({ length: count + 1 }, (_, n) => {
+    const t = n / count, gone = (t + ease(t)) / 2, turn = gone * 2 * Math.PI;
+    const reach = (1 - Math.cos(turn)) * size, side = Math.sin(turn) * (1 - gone), loose = Math.sin(t * Math.PI);
+    const x = land[0] * gone + .13 * reach + .08 * side + .014 * loose * Math.sin(t * 9 + sway);
+    const y = land[1] * gone - .21 * reach + .03 * side + .012 * loose * Math.sin(t * 30 + flutter);
+    // 1 faces left, as he's drawn. He turns away as he leaves and back around at the top.
+    const face = 1 - 2 * between(t, 0, .12) + 2 * between(t, .42, .56);
+    return { transform: `translate(calc(var(--w) * ${x.toFixed(4)}), calc(var(--w) * ${y.toFixed(4)})) rotate(${(7 * Math.sin(turn)).toFixed(1)}deg) scaleX(${face.toFixed(2)})` };
+  });
+}
+const wings = "assets/drawings/sunshine.svg?fly#fly";
+if (!calm) new Image().src = wings;
+function flyBird() {
+  const bird = $("bird"), img = bird.querySelector("img"), usual = img.getAttribute("src");
+  if (calm) return void (bird.disabled = false);
+  const wait = 250;
+  const flight = bird.animate(flightFrames(), { duration: 1600, delay: wait, fill: "backwards" });
+  setTimeout(() => { img.src = wings; }, wait);
+  // He can be tapped once he has landed.
+  flight.onfinish = () => {
+    img.src = usual;
+    bird.disabled = false;
+  };
+}
 
 document.querySelector("form").addEventListener("change", drawPass);
 // Start fresh if the browser brings back a kept copy of the page (Back button).
