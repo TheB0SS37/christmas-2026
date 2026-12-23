@@ -218,18 +218,25 @@ legend { font-size: 1.5rem; padding: 0; margin-bottom: 1.2rem; }
 /* As on the gift, the button covers just him, with his feet on the card. */
 .photos .sunshine { right: .6rem; top: -3.9rem; bottom: auto; width: 3.6rem; height: 5.3rem; }
 .photos .sunshine img { position: absolute; right: -.6rem; top: -1.3rem; width: 16rem; max-width: none; pointer-events: none; }
-.photos .sunshine .say { right: 100%; top: .6rem; }
+.photos .sunshine .say { right: 100%; top: -.9rem; }
 .photos .pet { pointer-events: auto; }
 .photos .pet img { aspect-ratio: auto; }
-/* Daisy's biscuit: drag it to her mouth. */
+/* Treats: drag them up to the pet on the card. */
 .photos figure:has(.held) { z-index: 2; }
-#biscuit { position: absolute; z-index: 2; right: .7rem; bottom: 2.9rem; width: 4.1rem; padding: .3rem; border: 0; background: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: translate .4s cubic-bezier(.3, .8, .3, 1), scale .25s, opacity .2s; }
-#biscuit img { width: 100%; aspect-ratio: auto; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
-#biscuit.held { cursor: grabbing; scale: 1.12; transition: scale .2s; }
-#biscuit.eaten { scale: 0; opacity: 0; }
-.crumb { position: absolute; z-index: 2; border-radius: 45%; opacity: 0; background: #c98d4a; pointer-events: none; }
+.treat { position: absolute; z-index: 2; padding: .3rem; border: 0; background: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: translate .4s cubic-bezier(.3, .8, .3, 1), scale .25s, opacity .2s; }
+.photos .treat img { aspect-ratio: auto; pointer-events: none; -webkit-user-drag: none; }
+.treat.held { cursor: grabbing; scale: 1.12; transition: scale .2s; }
+.treat.eaten { scale: 0; opacity: 0; }
+#biscuit { right: .7rem; bottom: 2.9rem; width: 4.1rem; }
+#cucumber { right: 1rem; bottom: 2.7rem; width: 3.2rem; }
+/* Sunshine is little, so his slice shrinks to suit him and he nibbles it away in bites. */
+#cucumber.fed { scale: .5; }
+#cucumber.eaten { scale: .5; opacity: 1; }
+#cucumber.eaten img { transform-origin: 100% 40%; scale: 0; transition: scale 1.6s steps(5); }
+.crumb { position: absolute; z-index: 2; border-radius: 45%; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  #biscuit:not(.held) img { animation: nudge 5s ease-in-out infinite; }
+  .treat:not(.held, .fed) img { animation: nudge 5s ease-in-out infinite; }
+  #cucumber img { animation-delay: 2.5s; }
 }
 @keyframes nudge { 0%, 86%, 100% { transform: none; } 89%, 95% { transform: rotate(-9deg); } 92%, 98% { transform: rotate(7deg); } }
 .photos figcaption { margin-top: .8rem; line-height: 1.4; }
