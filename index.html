@@ -18,7 +18,10 @@
         <img src="assets/drawings/gift-box.svg" width="360" height="330" alt="">
         <img id="lid" src="assets/drawings/gift-lid.svg" width="360" height="330" alt="">
         <img id="bow" src="assets/drawings/gift-bow.svg" width="360" height="330" alt="">
-        <img id="bird" src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/sunshine.svg#still">
+          <img id="bird" src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
+        </picture>
       </span>
       <span id="boxText">Untie the ribbon</span>
     </button>
@@ -135,7 +138,10 @@
         <h3>Waiting to inspect the bags</h3>
         <div class="photos">
           <figure>
-            <img class="pal sunshine" src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/drawings/sunshine.svg#still">
+              <img class="pal sunshine" src="assets/drawings/sunshine.svg" width="360" height="330" alt="">
+            </picture>
             <img src="assets/sunshine.webp" width="476" height="496" alt="Sunshine, a gray cockatiel with a yellow face and orange cheeks">
             <figcaption><b>Sunshine</b>Will be checking for snacks.</figcaption>
           </figure>
