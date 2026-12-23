@@ -56,6 +56,13 @@
   .note p { margin-top: 1.3rem; }
   .note .sign { font-style: italic; font-size: 1.4rem; }
 
+  #note { padding-top: max(10rem, 13vw); }
+  .note { position: relative; }
+  #daisy { position: absolute; right: 8%; bottom: calc(100% - 1rem); width: 12rem; height: auto; overflow: visible; }
+  #tail { transform-origin: 176px 122px; animation: wag .45s ease-in-out infinite alternate; }
+  @keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(14deg); } }
+
+
   /* Choices */
   #choose { background: #efe5d3; }
   fieldset { border: 0; padding: 0; margin: 3rem 0 0; min-width: 0; }
@@ -92,6 +99,15 @@
   .stub dt { font-size: .98rem; opacity: .85; }
   .stub dd { margin: 0 0 1.1rem; font-size: 1.25rem; line-height: 1.3; }
   .stub dl { margin: 0; }
+  .home { margin-top: clamp(4rem, 9vw, 6rem); }
+  .home h3 { font-weight: 400; font-size: 1.9rem; line-height: 1.2; }
+  .photos { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1.8rem; }
+  .photos figure { margin: 0; width: min(100%, 19rem); background: var(--card); padding: .9rem .9rem 1.2rem; border: 1px solid var(--line); box-shadow: 0 14px 30px -20px #2b221d88; }
+  .photos figure:first-child { transform: rotate(-1.5deg); }
+  .photos figure:last-child { transform: rotate(1.2deg); }
+  .photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .photos figcaption { margin-top: .8rem; line-height: 1.4; }
+  .photos b { display: block; font-weight: 400; font-style: italic; font-size: 1.4rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
   #status { min-height: 1.7em; margin-top: .8rem; color: var(--soft); }
 
@@ -101,10 +117,10 @@
     .stub { border-left: 0; border-top: 2px dashed var(--paper); border-radius: 0 0 4px 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before { transition: none !important; }
+    *, *::before { transition: none !important; animation: none !important; }
   }
   @media print {
-    #gift, #note, #choose, .actions, #status, #pass .lead { display: none !important; }
+    #gift, #note, #choose, .actions, #status, #pass .lead, .home { display: none !important; }
     body { background: #fff; }
     #pass { padding: 0; }
     .pass { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
@@ -139,15 +155,19 @@
         </g>
         <!-- Sunshine -->
         <g transform="translate(303 116)"><g id="bird">
-          <path d="M4 -20 L34 24 L25 27 L-4 -8Z" fill="#e2b13c"/>
-          <path d="M-8 -52 C-6 -66 2 -74 13 -78 C8 -70 9 -66 14 -66 C8 -62 6 -56 4 -48Z" fill="#f2c94c"/>
-          <path d="M-18 -42 C-18 -58 6 -60 8 -42 C10 -34 18 -28 16 -14 C14 0 -10 4 -16 -10 C-20 -22 -14 -30 -18 -42Z" fill="#fbe48f"/>
-          <path d="M0 -30 C14 -30 20 -16 20 0 C6 -2 -4 -14 0 -30Z" fill="#f2c94c"/>
-          <path d="M-17 -45 C-25 -44 -25 -36 -20 -33 C-19 -37 -17 -38 -15 -38Z" fill="#c9a58c"/>
+          <path d="M4 -20 L34 24 L25 27 L-4 -8Z" fill="#8b898b"/>
+          <path d="M-2 -10 L25 27 L21 27 L-6 -8Z" fill="#efe3a0"/>
+          <path d="M-8 -52 C-6 -66 2 -74 13 -78 C8 -70 9 -66 14 -66 C8 -62 6 -56 4 -48Z" fill="#e9cf4a"/>
+          <path d="M-18 -42 C-18 -58 6 -60 8 -42 C10 -34 18 -28 16 -14 C14 0 -10 4 -16 -10 C-20 -22 -14 -30 -18 -42Z" fill="#bab8b8"/>
+          <path d="M-18 -42 C-18 -58 6 -60 7 -43 C7 -35 -2 -29 -15 -31 C-17 -35 -18 -38 -18 -42Z" fill="#f3d94f"/>
+          <path d="M0 -30 C14 -30 20 -16 20 0 C6 -2 -4 -14 0 -30Z" fill="#7b797d"/>
+          <path d="M1 -25 C1 -13 8 -4 18 -1 C14 -9 6 -14 1 -25Z" fill="#fffaf0"/>
+          <path d="M-17 -45 C-25 -44 -25 -36 -20 -33 C-19 -37 -17 -38 -15 -38Z" fill="#b39a90"/>
           <circle cx="-9" cy="-46" r="2.4" fill="#2b221d"/>
-          <circle cx="-3" cy="-38" r="4.6" fill="#e8793a"/>
-          <path d="M-7 -2 v4 M1 -2 v4" stroke="#b98a70" stroke-width="3" stroke-linecap="round"/>
-        </g></g>
+          <circle cx="-1" cy="-40" r="4.4" fill="#e8793a"/>
+          <path d="M-7 -2 v4 M1 -2 v4" stroke="#c98f80" stroke-width="3" stroke-linecap="round"/>
+        </g>
+</g>
       </svg>
       <span id="boxText">Untie the ribbon</span>
     </button>
@@ -155,12 +175,30 @@
 
   <section id="note" hidden>
     <div class="note">
+      <!-- Daisy -->
+      <svg id="daisy" viewBox="0 0 220 140" aria-hidden="true">
+        <path id="tail" d="M174 122 C196 102 202 68 190 38" fill="none" stroke="#eccb98" stroke-width="13" stroke-linecap="round"/>
+        <path d="M44 122 C44 92 80 80 110 80 C150 80 186 90 186 122Z" fill="#eccb98"/>
+        <path d="M110 14 C138 14 150 34 148 60 C147 84 132 104 110 104 C88 104 73 84 72 60 C70 34 82 14 110 14Z" fill="#f6e2bf"/>
+        <path d="M80 22 C60 20 48 44 52 74 C60 80 74 66 79 46Z M140 22 C160 20 172 44 168 74 C160 80 146 66 141 46Z" fill="#dcb27a"/>
+        <ellipse cx="110" cy="79" rx="24" ry="21" fill="#fff4e0"/>
+        <path d="M105 86 h10 v8 a5 5 0 0 1 -10 0Z" fill="#e58a8a"/>
+        <path d="M110 72 V82 M98 82 Q104 90 110 82 Q116 90 122 82" fill="none" stroke="#5a4039" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="110" cy="67" rx="10" ry="7" fill="#5a4039"/>
+        <circle cx="94" cy="50" r="5" fill="#2b221d"/><circle cx="126" cy="50" r="5" fill="#2b221d"/>
+        <circle cx="92.500" cy="48.500" r="1.500" fill="#fff"/><circle cx="124.500" cy="48.500" r="1.500" fill="#fff"/>
+        <path d="M4 112 L16 121 M2 121 L16 122 M5 131 L16 123" stroke="#3f8f7a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 122 H72" stroke="#4fa58c" stroke-width="15" stroke-linecap="round"/>
+        <path d="M20 128 l7 -12 M31 128 l7 -12 M42 128 l7 -12 M53 128 l7 -12" stroke="#a5d8c5" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="62" y="106" width="31" height="30" rx="14" fill="#f6e2bf"/><rect x="128" y="106" width="31" height="30" rx="14" fill="#f6e2bf"/>
+        <path d="M73 127 v7 M82 127 v7 M139 127 v7 M148 127 v7" stroke="#cfa673" stroke-width="2" stroke-linecap="round"/>
+      </svg>
       <!-- YOUR NOTE: change these words to sound like you. -->
       <h2 tabindex="-1">Claire,</h2>
       <p>You are so good at finding the perfect thing for everyone else. This one is for you.</p>
       <p>I'm taking you on a shopping spree. We'll start on Beacon Street in Boston and wander wherever you like. You choose, I carry the bags, and it's all my treat.</p>
       <p>There's only one rule: nothing practical, unless you really love it.</p>
-      <p>Sunshine has looked over the plan and approves. I also asked the hyraxes. They screamed, so I'm taking that as a yes.</p>
+      <p>Sunshine has looked over the plan and approves. I also asked the hyraxes. They screamed, so I'm taking that as a yes. Daisy just heard the word "treat" and is ready to go.</p>
       <p class="sign">All my love</p>
     </div>
   </section>
@@ -217,7 +255,7 @@
             <dt>Then</dt><dd>Charles Street, the Public Garden, Newbury Street</dd>
             <dt>Paid for by</dt><dd>Me</dd>
             <dt>Bags carried by</dt><dd>Me and one hyrax</dd>
-            <dt>Approved by</dt><dd>Sunshine</dd>
+            <dt>Approved by</dt><dd>Sunshine and Daisy</dd>
             <dt>Date</dt><dd>You choose</dd>
           </dl>
         </div>
@@ -227,6 +265,19 @@
         <button class="btn plain" id="print" type="button">Print it</button>
       </div>
       <p id="status" role="status"></p>
+      <div class="home">
+        <h3>Waiting at home to inspect the bags</h3>
+        <div class="photos">
+          <figure>
+            <img src="assets/sunshine.webp" width="476" height="496" alt="Sunshine, a gray cockatiel with a yellow face and orange cheeks">
+            <figcaption><b>Sunshine</b>Will be checking for snacks.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/daisy.webp" width="344" height="368" alt="Daisy, a yellow Lab, standing on the grass by her green rope toy">
+            <figcaption><b>Daisy</b>Will be checking for more snacks.</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -239,7 +290,7 @@
     ["Something that sparkles", "Small box, big smile."],
     ["Something for home", "A lovely old thing with a story."],
     ["A very good book", "Or three. I said I'd carry them."],
-    ["A treat for Sunshine", "All bags will be inspected when we get home."],
+    ["Treats for Sunshine and Daisy", "All bags will be inspected when we get home."],
     ["Something hyrax-shaped", "Does it exist? We'll check every shop."]
   ];
   const BREAKS = [
