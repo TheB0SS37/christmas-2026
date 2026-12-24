@@ -8,7 +8,7 @@ const FINDS = [
   ["Something hyrax-shaped", "Does it exist? We'll check every shop."]
 ];
 const BREAKS = [
-  ["Hot chocolate", "The thick kind, by a window."],
+  ["Hot chocolate", "To keep warm"],
   ["A long lunch", "Bags get their own chair."],
   ["Dessert", "One each. No sharing required."]
 ];
