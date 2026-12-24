@@ -144,7 +144,7 @@ const Route = (() => {
     place: { name: "The Public Garden", address: "Between Arlington and Charles", about: "We'll cross the footbridge and visit the bronze ducklings.", map: "Boston Public Garden, Boston, MA" },
     get dog() { return tall.matches ? [garden[1][0] + 60, 590] : [-150, 375]; }
   };
-  let stops = [], current = null, walk = [], dogAt = null;
+  let stops = [], current = null, walk = [], dogAt = null, filling = null;
 
   // The simplest walk from the bridge that passes every stop, and the Garden, without doubling back.
   function findWalk() {
@@ -276,9 +276,26 @@ const Route = (() => {
     const { w, h } = view(), [x, y] = put(p), edge = tall.matches ? 9 : 5;
     return { left: Math.max(edge, Math.min(100 - edge, x / w * 100)) + "%", top: y / h * 100 + "%" };
   };
-  // The dachsund follows the streets to the next stop.
+  // Colour in the route as far as this distance along it.
+  const fillTo = w => $("walked").setAttribute("d", w === undefined ? "" : path(upTo(walk.line, w)));
+  // Keep the end of the coloured line level with him, using his own animation as the clock.
+  function fillWith(trip, from, to, far, lead) {
+    filling = trip;
+    (function step() {
+      if (filling !== trip) return;
+      const { progress } = trip.effect.getComputedTiming();
+      if (progress === null) return fillTo(to);
+      // The first bit of his trip is just stepping onto the route.
+      const gone = Math.max(0, Math.min(Math.abs(to - from), progress * far - lead));
+      fillTo(from + Math.sign(to - from) * gone);
+      requestAnimationFrame(step);
+    })();
+  }
+  // The dachsund follows the streets to the next stop, and the line fills in as he goes.
   function moveDog(spot, w) {
     const dog = $("walker"), to = at(spot);
+    filling = null;
+    fillTo(w);
     if (dogAt && !calm && dog.offsetParent) {
       const pts = [];
       if (dogAt.walk === walk && w !== undefined && dogAt.w !== undefined) {
@@ -293,7 +310,8 @@ const Route = (() => {
       let done = 0;
       const frames = trip.map((p, i) => ({ ...at(p), offset: far ? Math.min(1, (i ? done += legs[i - 1] : 0) / far) : i / (trip.length - 1) }));
       dog.getAnimations().forEach(a => a.cancel());
-      dog.animate(frames, { duration: Math.min(2600, 500 + far * 1.4), easing: "ease-in-out" });
+      const walking = dog.animate(frames, { duration: Math.min(2600, 500 + far * 1.4), easing: "ease-in-out" });
+      if (pts.length) fillWith(walking, dogAt.w, w, far, legs[0]);
     }
     Object.assign(dog.style, to);
     dogAt = { spot, w, walk };
@@ -307,7 +325,6 @@ const Route = (() => {
     });
     $("stopTools").hidden = !current;
     moveDog((current || START).dog, current?.w);
-    $("walked").setAttribute("d", current ? path(upTo(walk.line, current.w)) : "");
     if (!current) {
       $("stopKind").textContent = "Our walk";
       $("stopName").textContent = "No plans, just wandering";

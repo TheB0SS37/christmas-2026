@@ -198,6 +198,32 @@ test.describe("map", () => {
     expect(Math.max(...wet)).toBeLessThan(6);
   });
 
+  test("the line fills in alongside the dachsund, forwards and back", async ({ page }) => {
+    await toPass(page);
+    const apart = await page.evaluate(async () => {
+      const svg = $("streets"), { width: w, height: h } = svg.viewBox.baseVal, out = [];
+      const frame = () => new Promise(done => requestAnimationFrame(done));
+      for (const button of ["stopNext", "stopBack"]) {
+        $(button).click();
+        const trip = $("walker").getAnimations()[0];
+        trip.pause();
+        for (const part of [.4, .5, .6]) {
+          trip.currentTime = trip.effect.getComputedTiming().duration * part;
+          await frame();
+          await frame();
+          const line = $("walked"), end = line.getPointAtLength(line.getTotalLength());
+          const at = getComputedStyle($("walker")), map = $("walker").offsetParent;
+          out.push(Math.hypot(parseFloat(at.left) / map.clientWidth * w - end.x, parseFloat(at.top) / map.clientHeight * h - end.y));
+        }
+        trip.finish();
+        await frame();
+        await frame();
+      }
+      return out;
+    });
+    expect(Math.max(...apart)).toBeLessThan(6);
+  });
+
   test("swapping never repeats a shop, and skipping leaves at least one", async ({ page }) => {
     await toPass(page, [0]);
     const shops = () => page.locator("#list li small").allTextContents();
