@@ -12,7 +12,8 @@ const PLACES = {
     { name: "Princess Polly", address: "201 Newbury St", at: [42.350454, -71.0801], about: "Fun dresses and going-out tops." },
     { name: "No Rest For Bridget", address: "220 Newbury St", at: [42.349758, -71.081003], about: "A boutique with trendy finds." },
     { name: "Bobbles & Lace", address: "227 Newbury St", at: [42.35002, -71.0817], about: "Boutique dresses and accessories." },
-    { name: "Revolve", address: "262 Newbury St", at: [42.34922, -71.08306], about: "Secondhand designer treasures." }
+    { name: "Revolve", address: "262 Newbury St", at: [42.34922, -71.08306], about: "Secondhand designer treasures." },
+    { name: "Uniqlo", address: "341 Newbury St", at: [42.34862, -71.0869], about: "Cozy layers and simple basics." }
   ],
   "Something that sparkles": [
     { name: "Anthropologie", address: "82 Newbury St", at: [42.3515462, -71.07451], about: "Fun jewelry and pretty things." }
