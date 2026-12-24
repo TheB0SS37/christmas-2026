@@ -1,17 +1,21 @@
 // Places for each choice, using the same titles as in script.js.
 // The first place in each list is the one shown to start with, unless HOW_MANY says to show more.
-const HOW_MANY = { "Something to wear": 3 };
+const HOW_MANY = { "Something to wear": 6 };
 const PLACES = {
   "Something to wear": [
     { name: "Zara", address: "212 Newbury St", at: [42.3498945, -71.0806834], about: "On-trend clothes, shoes and accessories." },
     { name: "Brandy Melville", address: "284 Newbury St", at: [42.3489561, -71.0842369], about: "Tees, knits and basics." },
     { name: "Abercrombie & Fitch", address: "321 Newbury St", at: [42.3487637, -71.0859385], about: "Casual clothes and good jeans." },
     { name: "Miss Mia Boutique", address: "264 Newbury St", at: [42.3492038, -71.0831344], about: "Women's clothing on Newbury." },
-    { name: "Madewell", address: "329 Newbury St", at: [42.3487679, -71.086402], about: "Denim, shoes and bags." }
+    { name: "Madewell", address: "329 Newbury St", at: [42.3487679, -71.086402], about: "Denim, shoes and bags." },
+    { name: "Reformation", address: "353 Newbury St", at: [42.34848, -71.0874], about: "Pretty dresses, made sustainably." },
+    { name: "Princess Polly", address: "201 Newbury St", at: [42.350454, -71.0801], about: "Fun dresses and going-out tops." },
+    { name: "No Rest For Bridget", address: "220 Newbury St", at: [42.349758, -71.081003], about: "A boutique with trendy finds." },
+    { name: "Bobbles & Lace", address: "227 Newbury St", at: [42.35002, -71.0817], about: "Boutique dresses and accessories." },
+    { name: "Revolve", address: "262 Newbury St", at: [42.34922, -71.08306], about: "Secondhand designer treasures." }
   ],
   "Something that sparkles": [
-    { name: "Anthropologie", address: "82 Newbury St", at: [42.3515462, -71.07451], about: "Fun jewelry and pretty things." },
-    { name: "December Thieves", address: "122 Charles St", at: [42.3593224, -71.0709001], about: "Jewelry and little gifts." }
+    { name: "Anthropologie", address: "82 Newbury St", at: [42.3515462, -71.07451], about: "Fun jewelry and pretty things." }
   ],
   "Something for home": [
     { name: "Fabled Antiques", address: "93 Charles St", at: [42.3587027, -71.0705886], about: "Old things with stories." },
@@ -32,18 +36,25 @@ const PLACES = {
   ],
   "Hot chocolate": [
     { name: "L.A. Burdick", address: "220 Clarendon St", at: [42.3511072, -71.0756076], about: "Handmade chocolates, just off Newbury." },
-    { name: "Venchi", address: "123 Newbury St", at: [42.35142, -71.076542], about: "Italian chocolate and gelato." }
+    { name: "Venchi", address: "123 Newbury St", at: [42.35142, -71.076542], about: "Italian chocolate and gelato." },
+    { name: "Thinking Cup", address: "85 Newbury St", at: [42.35175, -71.0746], about: "Rich French hot chocolate." },
+    { name: "Beacon Hill Chocolates", address: "91 Charles St", at: [42.3586753, -71.0705847], about: "A little chocolate shop on Charles Street." }
   ],
   "A long lunch": [
     { name: "The Paramount", address: "44 Charles St", at: [42.357255, -71.070274], about: "Casual comfort food." },
     { name: "Tatte Bakery & Cafe", address: "70 Charles St", at: [42.35812, -71.07045], about: "Good sandwiches, better pastries." },
     { name: "Trident Booksellers & Cafe", address: "338 Newbury St", at: [42.348244, -71.086623], about: "Breakfast all day, and books after." },
-    { name: "Stephanie's on Newbury", address: "190 Newbury St", at: [42.3502336, -71.0795768], about: "Good for a long sit-down." }
+    { name: "Stephanie's on Newbury", address: "190 Newbury St", at: [42.3502336, -71.0795768], about: "Good for a long sit-down." },
+    { name: "Greco", address: "225 Newbury St", at: [42.35004, -71.0816], about: "Quick, casual Greek food." },
+    { name: "The Hummus Shop", address: "37 Charles St", at: [42.35725, -71.06981], about: "Hummus and falafel." }
   ],
   "Dessert": [
     { name: "Lady M", address: "304 Newbury St", at: [42.3486949, -71.0851044], about: "A whole boutique just for cake." },
     { name: "Beacon Hill Bakery", address: "11 Charles St", at: [42.3565551, -71.0694389], about: "Right by the Public Garden." },
-    { name: "Little Miss Cupcape", address: "250 Newbury St", at: [42.3493483, -71.0826097], about: "Cupcakes, downstairs." }
+    { name: "Little Miss Cupcape", address: "250 Newbury St", at: [42.3493483, -71.0826097], about: "Cupcakes, downstairs." },
+    { name: "Levain Bakery", address: "180 Newbury St", at: [42.35033, -71.0793], about: "Giant, gooey cookies." },
+    { name: "The Bittersweet Shoppe", address: "257 Newbury St", at: [42.34963, -71.08314], about: "Pastries and coffee." },
+    { name: "J.P. Licks", address: "150 Charles St", at: [42.36, -71.07095], about: "Ice cream, even in winter." }
   ]
 };
 
@@ -311,7 +322,8 @@ const Route = (() => {
     $("stopWalk").textContent = !before ? "" : minutes < 2 ? `Just steps from ${before.place.name}.`
       : `~${minutes} mins from ${before.place.name}.`;
     $("stopBack").hidden = current === START;
-    $("stopSwap").hidden = fixed;
+    // Nothing to swap to if every place of this kind is already on the route.
+    $("stopSwap").hidden = fixed || slots(current.title).length >= PLACES[current.title].length;
     $("stopSkip").hidden = fixed || slots(current.title).length < 2;
     $("stopNext").textContent = i === stops.length - 1 ? "Start over" : "Next stop";
     $("stopLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(map || `${name}, ${address}, Boston, MA`);

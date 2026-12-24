@@ -49,7 +49,7 @@ test.describe("opening", () => {
     await expect(page.locator("#note")).toBeVisible();
     await expect(page.locator("#choose")).toBeVisible();
     await expect(page.locator("#boxText")).toHaveCSS("opacity", "0");
-    await expect(page.locator(".sign")).toHaveText("All my love, Ian");
+    await expect(page.locator(".sign")).toHaveText("Love, Ian");
   });
 
   test("reduced motion skips the flight", async ({ page }) => {
@@ -201,19 +201,27 @@ test.describe("map", () => {
   test("swapping never repeats a shop, and skipping leaves at least one", async ({ page }) => {
     await toPass(page, [0]);
     const shops = () => page.locator("#list li small").allTextContents();
+    const count = await page.evaluate(() => HOW_MANY["Something to wear"]);
     await page.locator(".pin").nth(1).evaluate(e => e.click());
     for (let i = 0; i < 8; i++) {
       await page.locator("#stopSwap").evaluate(e => e.click());
       const now = await shops();
-      expect(now).toHaveLength(3);
-      expect(new Set(now).size).toBe(3);
+      expect(now).toHaveLength(count);
+      expect(new Set(now).size).toBe(count);
     }
-    for (const left of [2, 1]) {
+    for (let left = count - 1; left > 0; left--) {
       while (await page.locator("#stopSkip").isHidden()) await page.locator("#stopNext").evaluate(e => e.click());
       await page.locator("#stopSkip").evaluate(e => e.click());
       expect(await shops()).toHaveLength(left);
     }
   });
+});
+
+test("a choice with only one place has no swap button", async ({ page }) => {
+  await toPass(page, [1]);
+  await page.locator(".pin").nth(1).evaluate(e => e.click());
+  await expect(page.locator("#stopName")).toHaveText("Anthropologie");
+  await expect(page.locator("#stopSwap")).toBeHidden();
 });
 
 test.describe("pets", () => {
